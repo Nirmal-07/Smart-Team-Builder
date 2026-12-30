@@ -1,0 +1,20 @@
+Which HTML element creates a hyperlink?|a|main|alt|ol
+Which element represents the main page content?|main|color| .card|padding
+Which attribute provides image alternative text?|alt|margin|p|label
+Which element creates a numbered list?|ol|email|rem|font-size
+Which CSS property changes text color?|color|head|img|background-color
+Which selector targets a class named card?| .card|id|nav|flex
+Which CSS property sets space inside an element?|padding|tr|a|main
+Which CSS property sets space outside an element?|margin|alt|ol|color
+Which element is used for a paragraph?|p| .card|padding|margin
+Which element associates a caption with a form control?|label|p|email|rem
+Which input type is used for email addresses?|email|font-size|head|img
+Which CSS unit is relative to the root font size?|rem|background-color|id|nav
+Which CSS property controls text size?|font-size|flex|tr|a
+Which HTML element contains page metadata?|head|main|alt|ol
+Which element embeds an image?|img|color| .card|padding
+Which CSS property sets an element's background?|background-color|margin|p|label
+Which attribute uniquely identifies an element?|id|email|rem|font-size
+Which element groups navigation links?|nav|head|img|background-color
+Which CSS display mode enables flexible one-dimensional layout?|flex|id|nav|tr
+Which element creates a table row?|tr|a|main|alt

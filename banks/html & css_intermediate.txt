@@ -1,0 +1,20 @@
+What does semantic HTML improve?|document meaning and accessibility|the matching control id|content, padding, and border|resolving competing declarations
+What does the label for attribute reference?|the matching control id|CSS Grid|sticks within its scrolling container after a threshold|whether a controlled region is expanded
+What does box-sizing: border-box include in width?|content, padding, and border|applying styles based on device or viewport conditions|the root element font size|sets a track's minimum and maximum size
+What is CSS specificity used for?|resolving competing declarations|fills the box while preserving aspect ratio and cropping|group related form controls|executes after parsing, in document order
+Which layout system is suited to two-dimensional grids?|CSS Grid|the algorithm that determines winning CSS declarations|elements with a focus indication appropriate to the input modality|adds scrollbars when content overflows
+What does position: sticky do?|sticks within its scrolling container after a threshold|responsive image source selection|prevents submission when a required control is empty|a CSS construct styling a generated part of an element
+What does aria-expanded communicate?|whether a controlled region is expanded|a flex item to grow and shrink to available space|document meaning and accessibility|the matching control id
+What is a media query used for?|applying styles based on device or viewport conditions|content, padding, and border|resolving competing declarations|CSS Grid
+What does rem measure against?|the root element font size|sticks within its scrolling container after a threshold|whether a controlled region is expanded|applying styles based on device or viewport conditions
+What does minmax() do in Grid?|sets a track's minimum and maximum size|the root element font size|fills the box while preserving aspect ratio and cropping|group related form controls
+What does object-fit: cover do?|fills the box while preserving aspect ratio and cropping|executes after parsing, in document order|the algorithm that determines winning CSS declarations|elements with a focus indication appropriate to the input modality
+What is the purpose of a fieldset?|group related form controls|adds scrollbars when content overflows|responsive image source selection|prevents submission when a required control is empty
+What does defer do on a classic script?|executes after parsing, in document order|a CSS construct styling a generated part of an element|a flex item to grow and shrink to available space|document meaning and accessibility
+What is the cascade?|the algorithm that determines winning CSS declarations|the matching control id|content, padding, and border|resolving competing declarations
+What does :focus-visible target?|elements with a focus indication appropriate to the input modality|CSS Grid|sticks within its scrolling container after a threshold|whether a controlled region is expanded
+What does overflow: auto do?|adds scrollbars when content overflows|applying styles based on device or viewport conditions|the root element font size|sets a track's minimum and maximum size
+What does srcset support?|responsive image source selection|fills the box while preserving aspect ratio and cropping|group related form controls|executes after parsing, in document order
+What does the required attribute do?|prevents submission when a required control is empty|the algorithm that determines winning CSS declarations|elements with a focus indication appropriate to the input modality|adds scrollbars when content overflows
+What is a pseudo-element?|a CSS construct styling a generated part of an element|responsive image source selection|prevents submission when a required control is empty|a flex item to grow and shrink to available space
+What does flex: 1 commonly allow?|a flex item to grow and shrink to available space|document meaning and accessibility|the matching control id|content, padding, and border

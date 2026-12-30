@@ -1,0 +1,20 @@
+What does Promise.all() do?|fulfills when all input promises fulfill|handling bubbled events on a common ancestor|a new array of matching elements|a function retaining access to its lexical scope
+What is event delegation?|handling bubbled events on a common ancestor|a Promise|pauses an async function until a promise settles|unpacking values from arrays or properties from objects
+What does Array.filter() return?|a new array of matching elements|expands iterable or object properties|safe access through possibly nullish values|the right-hand fallback
+What is a closure?|a function retaining access to its lexical scope|the object representation of a document|serializes a value to JSON text|a function that takes or returns functions
+What does async make a function return?|a Promise|unique values|values of any type|delay execution until calls pause
+What does await do?|pauses an async function until a promise settles|an array of own enumerable string keys|cancels a browser's default action|making bindings available to other modules
+What is destructuring?|unpacking values from arrays or properties from objects|the first settled input promise|fulfills when all input promises fulfill|handling bubbled events on a common ancestor
+What does the spread syntax do?|expands iterable or object properties|a new array of matching elements|a function retaining access to its lexical scope|a Promise
+What is optional chaining used for?|safe access through possibly nullish values|pauses an async function until a promise settles|unpacking values from arrays or properties from objects|expands iterable or object properties
+What does ?? return when the left side is nullish?|the right-hand fallback|safe access through possibly nullish values|the object representation of a document|serializes a value to JSON text
+What is the DOM?|the object representation of a document|a function that takes or returns functions|unique values|values of any type
+What does JSON.stringify() do?|serializes a value to JSON text|delay execution until calls pause|an array of own enumerable string keys|cancels a browser's default action
+What is a higher-order function?|a function that takes or returns functions|making bindings available to other modules|the first settled input promise|fulfills when all input promises fulfill
+What does Set store?|unique values|handling bubbled events on a common ancestor|a new array of matching elements|a function retaining access to its lexical scope
+What does Map allow as keys?|values of any type|a Promise|pauses an async function until a promise settles|unpacking values from arrays or properties from objects
+What is the purpose of debounce?|delay execution until calls pause|expands iterable or object properties|safe access through possibly nullish values|the right-hand fallback
+What does Object.keys() return?|an array of own enumerable string keys|the object representation of a document|serializes a value to JSON text|a function that takes or returns functions
+What does preventDefault() do?|cancels a browser's default action|unique values|values of any type|delay execution until calls pause
+What is a module export used for?|making bindings available to other modules|an array of own enumerable string keys|cancels a browser's default action|the first settled input promise
+What does Promise.race() settle with?|the first settled input promise|fulfills when all input promises fulfill|handling bubbled events on a common ancestor|a new array of matching elements

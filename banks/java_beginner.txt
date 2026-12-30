@@ -1,0 +1,20 @@
+Which method is the usual Java application entry point?|public static void main(String[] args)|class|boolean|==
+Which keyword declares a class?|class|new|java.lang|while
+Which type stores true or false?|boolean|break|public|int
+Which operator compares primitive values for equality?|==|semicolon|extends|ArrayList
+Which keyword creates an object?|new|final|catch|&&
+Which package contains String?|java.lang|the number of characters|this|char
+Which loop runs while a condition is true?|while|switch|public static void main(String[] args)|class
+Which keyword exits a loop?|break|boolean|==|new
+Which access modifier allows access from anywhere?|public|java.lang|while|break
+Which type stores a 32-bit integer?|int|public|semicolon|extends
+Which symbol ends most Java statements?|semicolon|ArrayList|final|catch
+Which keyword inherits a class?|extends|&&|the number of characters|this
+Which collection is a resizable array implementation?|ArrayList|char|switch|public static void main(String[] args)
+Which keyword declares a constant variable?|final|class|boolean|==
+Which block handles an exception?|catch|new|java.lang|while
+Which operator performs logical AND?|&&|break|public|int
+What does String.length() return?|the number of characters|semicolon|extends|ArrayList
+Which keyword refers to the current object?|this|final|catch|&&
+Which type represents a single Unicode character?|char|the number of characters|this|switch
+Which statement selects among cases?|switch|public static void main(String[] args)|class|boolean

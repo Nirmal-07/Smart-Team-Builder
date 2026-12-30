@@ -1,0 +1,20 @@
+Which function creates a React component?|a JavaScript function returning JSX|useState|key|curly braces
+Which hook stores component state?|useState|onClick|React element creation calls|props
+Which prop helps identify list items?|key|side effects after rendering|value and onChange|conditional expressions
+What syntax embeds JavaScript in JSX?|curly braces|a re-render|useRef|grouping elements without an extra DOM node
+Which prop handles a click?|onClick|PascalCase|renders an element for each item|nested content passed between component tags
+What does JSX compile into?|React element creation calls|a representation used to calculate UI updates|npm create vite|highlighting potential problems in development
+How do you pass data to a child component?|props|no, use a fragment or wrapper|a JavaScript function returning JSX|useState
+What does useEffect run for?|side effects after rendering|key|curly braces|onClick
+What should a controlled input use?|value and onChange|React element creation calls|props|side effects after rendering
+How do you render conditionally?|conditional expressions|value and onChange|a re-render|useRef
+What does setState trigger?|a re-render|grouping elements without an extra DOM node|PascalCase|renders an element for each item
+Which hook accesses a DOM ref?|useRef|nested content passed between component tags|a representation used to calculate UI updates|npm create vite
+What is a fragment used for?|grouping elements without an extra DOM node|highlighting potential problems in development|no, use a fragment or wrapper|a JavaScript function returning JSX
+How are components named by convention?|PascalCase|useState|key|curly braces
+What does map() commonly do in JSX lists?|renders an element for each item|onClick|React element creation calls|props
+What does props.children contain?|nested content passed between component tags|side effects after rendering|value and onChange|conditional expressions
+What is the virtual DOM?|a representation used to calculate UI updates|a re-render|useRef|grouping elements without an extra DOM node
+Which command creates a React app with Vite?|npm create vite|PascalCase|renders an element for each item|nested content passed between component tags
+What does React.StrictMode help with?|highlighting potential problems in development|a representation used to calculate UI updates|npm create vite|no, use a fragment or wrapper
+Can a component return adjacent sibling elements without a wrapper?|no, use a fragment or wrapper|a JavaScript function returning JSX|useState|key

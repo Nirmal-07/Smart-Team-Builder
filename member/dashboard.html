@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Member Dashboard | SkillSync</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/app.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand"><div class="logo"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></div><span>Skill<em>Sync</em></span></div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">Overview</div>
+        <a class="nav-link active" href="dashboard.html">Dashboard</a>
+        <a class="nav-link" href="profile.html">My Profile</a>
+        <a class="nav-link" href="assessments.html">Assessments</a>
+        <div class="nav-section">Opportunities</div>
+        <a class="nav-link" href="opportunities.html">Projects</a>
+        <a class="nav-link" href="invitations.html">Invitations</a>
+        <a class="nav-link" href="teams.html">My Teams</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-chip"><div class="avatar" id="userAvatar">ST</div><div class="meta"><div class="name" id="userName">—</div><div class="role">Student</div></div></div>
+        <button class="btn btn-ghost btn-sm" style="width:100%;margin-top:8px" onclick="logout()">Sign out</button>
+      </div>
+    </aside>
+    <div class="main">
+      <header class="topbar">
+        <div style="display:flex;align-items:center;gap:12px">
+          <button class="menu-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+          <h1>Dashboard</h1>
+        </div>
+        <a href="profile.html" class="btn btn-outline btn-sm">Edit profile</a>
+      </header>
+      <div class="content">
+        <div class="stats-grid">
+          <div class="stat-card"><div class="label">Skills listed</div><div class="value" id="statSkills">0</div></div>
+          <div class="stat-card"><div class="label">Avg assessment</div><div class="value" id="statAssess">0</div></div>
+          <div class="stat-card"><div class="label">Pending invites</div><div class="value" id="statInv">0</div></div>
+          <div class="stat-card"><div class="label">Teams joined</div><div class="value" id="statTeams">0</div></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h2>Your profile snapshot</h2><a href="profile.html" class="btn btn-ghost btn-sm">Update</a></div>
+          <div id="snapshot"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h2>Pending invitations</h2><a href="invitations.html" class="btn btn-ghost btn-sm">View all</a></div>
+          <div id="pending"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h2>Open projects</h2><a href="opportunities.html" class="btn btn-ghost btn-sm">Browse</a></div>
+          <div id="projects"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../js/data.js"></script>
+  <script>
+    const session = requireAuth('member');
+    if (!session) throw new Error('auth');
+    const me = getUserById(session.id) || session;
+
+    document.getElementById('userName').textContent = me.name;
+    document.getElementById('userAvatar').textContent = (me.name||'?').split(' ').map(n=>n[0]).join('').slice(0,2).toUpperCase();
+
+    function logout(){ setSession(null); location.href='../login/index.html'; }
+
+    const skills = me.skills || [];
+    const a = me.assessments || {};
+    const avg = Math.round(((a.coding||0)+(a.practical||0)+(a.problemSolving||0))/3);
+    const inv = getInvitationsForMember(me.id).filter(i => i.status === 'pending');
+    const teams = getTeamsForMember(me.id);
+
+    document.getElementById('statSkills').textContent = skills.length;
+    document.getElementById('statAssess').textContent = avg;
+    document.getElementById('statInv').textContent = inv.length;
+    document.getElementById('statTeams').textContent = teams.length;
+
+    document.getElementById('snapshot').innerHTML = `
+      <p style="font-size:14px;margin-bottom:8px"><strong>${esc(me.name)}</strong> · ${esc(me.college)} · ${esc(me.department)} · Year ${me.year||'—'}</p>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:12px">${esc(me.experienceLevel||'Beginner')} · ${me.availability !== false ? 'Available' : 'Unavailable'}</p>
+      <div class="skill-tags">${skills.map(s => `<span class="skill-tag">${esc(s.name)} · ${s.level}</span>`).join('') || '<span style="color:var(--muted)">No skills added yet</span>'}</div>
+      <p style="font-size:13px;margin-top:12px;color:var(--muted)">Assessments — Coding ${a.coding||0} · Practical ${a.practical||0} · Problem-solving ${a.problemSolving||0}</p>
+    `;
+
+    const pe = document.getElementById('pending');
+    if (!inv.length) pe.innerHTML = '<p class="empty-state" style="padding:16px">No pending invitations.</p>';
+    else pe.innerHTML = `<table><thead><tr><th>Project</th><th>Role</th><th>Match</th><th></th></tr></thead><tbody>` +
+      inv.map(i => {
+        const p = getProjectById(i.projectId);
+        return `<tr>
+          <td>${esc(p?.name||'—')}</td>
+          <td>${esc(i.role)}</td>
+          <td>${i.matchScore||0}%</td>
+          <td>
+            <button class="btn btn-accent btn-sm" onclick="respond('${i.id}','accepted')">Accept</button>
+            <button class="btn btn-ghost btn-sm" onclick="respond('${i.id}','rejected')">Decline</button>
+          </td>
+        </tr>`;
+      }).join('') + '</tbody></table>';
+
+    const openProjects = getProjects().filter(p => p.status !== 'closed').slice(-5).reverse();
+    const pr = document.getElementById('projects');
+    if (!openProjects.length) pr.innerHTML = '<p class="empty-state" style="padding:16px">No open projects yet.</p>';
+    else pr.innerHTML = openProjects.map(p => `
+      <div style="padding:12px 0;border-bottom:1px solid var(--border)">
+        <strong>${esc(p.name)}</strong>
+        <p style="font-size:13px;color:var(--muted)">${esc((p.description||'').slice(0,120))}</p>
+        <div class="skill-tags" style="margin-top:6px">${(p.roles||[]).map(r => `<span class="skill-tag">${esc(r.name)}</span>`).join('')}</div>
+      </div>
+    `).join('');
+
+    function respond(id, status) {
+      respondInvitation(id, status);
+      location.reload();
+    }
+    function esc(s){ const d=document.createElement('div'); d.textContent=s||''; return d.innerHTML; }
+  </script>
+</body>
+</html>

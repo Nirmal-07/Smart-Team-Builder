@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Team Builder | SkillSync</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/app.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="logo"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></div>
+        <span>Skill<em>Sync</em></span>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">Overview</div>
+        <a class="nav-link" href="dashboard.html"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-4 0a1 1 0 01-1-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 01-1 1h-2z"/></svg> Dashboard</a>
+        <a class="nav-link" href="projects.html"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg> My Projects</a>
+        <div class="nav-section">Team Formation</div>
+        <a class="nav-link active" href="team-builder.html"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg> AI Team Builder</a>
+        <a class="nav-link" href="shortlist.html"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg> Shortlisted</a>
+        <a class="nav-link" href="teams.html"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg> My Teams</a>
+        <div class="nav-section">Account</div>
+        <a class="nav-link" href="profile.html"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg> Profile & Settings</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-chip"><div class="avatar" id="userAvatar">TL</div><div class="meta"><div class="name" id="userName">—</div><div class="role">Team Leader</div></div></div>
+        <button class="btn btn-ghost btn-sm" style="width:100%;margin-top:8px" onclick="logout()">Sign out</button>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div style="display:flex;align-items:center;gap:12px">
+          <button class="menu-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+          <h1>AI Team Builder</h1>
+        </div>
+      </header>
+
+      <div class="content">
+        <!-- Step 1: Requirements form -->
+        <div class="card" id="formCard">
+          <div class="card-header">
+            <h2>Project Requirements</h2>
+            <span class="badge badge-primary">Step 1 · Define roles</span>
+          </div>
+          <form id="reqForm">
+            <div class="form-grid">
+              <div class="field">
+                <label>Project name</label>
+                <input type="text" id="projectName" required placeholder="e.g. AI Healthcare Assistant" />
+              </div>
+              <div class="field">
+                <label>Total team size</label>
+                <input type="number" id="teamSize" min="1" max="20" value="4" required />
+              </div>
+              <div class="field full">
+                <label>Project description</label>
+                <textarea id="projectDesc" required placeholder="Describe the project goals, tech stack, and context…"></textarea>
+              </div>
+              <div class="field">
+                <label>Preferred experience level</label>
+                <select id="prefExp">
+                  <option value="">Any</option>
+                  <option>Beginner</option>
+                  <option>Intermediate</option>
+                  <option>Advanced</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Minimum skill proficiency (default)</label>
+                <input type="number" id="minProf" min="0" max="100" value="60" />
+              </div>
+              <div class="field full">
+                <label>Additional requirements</label>
+                <textarea id="additional" placeholder="Optional notes, constraints, timeline…"></textarea>
+              </div>
+            </div>
+
+            <h3 style="font-size:14px;margin:20px 0 12px;font-weight:600">Required roles</h3>
+            <div id="rolesContainer"></div>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="addRoleRow()" style="margin-bottom:20px">+ Add role</button>
+
+            <div style="display:flex;gap:12px;flex-wrap:wrap">
+              <button type="submit" class="btn btn-accent">Run AI Matching</button>
+              <button type="button" class="btn btn-ghost" onclick="loadExample()">Load example</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Loading -->
+        <div class="card hidden" id="loadingCard">
+          <div class="loading-overlay">
+            <div class="spinner"></div>
+            <p>Analysing member profiles & computing match scores…</p>
+          </div>
+        </div>
+
+        <!-- Results -->
+        <div class="hidden" id="resultsSection">
+          <div class="stats-grid">
+            <div class="stat-card"><div class="label">Candidates analysed</div><div class="value" id="resAnalysed">0</div></div>
+            <div class="stat-card"><div class="label">Shortlisted (≥50%)</div><div class="value" id="resShort">0</div></div>
+            <div class="stat-card"><div class="label">Recommended team</div><div class="value" id="resRec">0</div></div>
+            <div class="stat-card"><div class="label">Roles covered</div><div class="value" id="resCover">0%</div></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Recommended Team (balanced)</h2>
+              <button class="btn btn-accent btn-sm" onclick="saveAndInviteRecommended()">Save & send invitations</button>
+            </div>
+            <div id="recommendedTeam" class="candidate-grid"></div>
+            <div id="missingRoles" style="margin-top:16px"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Skill Coverage</h2>
+            </div>
+            <div class="coverage-list" id="coverageList"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>All Ranked Candidates</h2>
+            </div>
+            <div class="filters">
+              <input type="search" id="filterSearch" placeholder="Search name…" oninput="renderRanked()" />
+              <select id="filterSkill" onchange="renderRanked()"><option value="">All skills</option></select>
+              <select id="filterExp" onchange="renderRanked()">
+                <option value="">Any experience</option>
+                <option>Beginner</option>
+                <option>Intermediate</option>
+                <option>Advanced</option>
+              </select>
+              <select id="filterDept" onchange="renderRanked()"><option value="">All departments</option></select>
+              <select id="filterSort" onchange="renderRanked()">
+                <option value="score">Highest match</option>
+                <option value="name">Name A–Z</option>
+              </select>
+            </div>
+            <div id="rankedList" class="candidate-grid"></div>
+          </div>
+
+          <div style="margin-bottom:40px">
+            <button class="btn btn-outline" onclick="backToForm()">← Edit requirements</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Profile modal -->
+  <div class="modal-backdrop hidden" id="profileModal">
+    <div class="modal">
+      <h2 id="modalName">Profile</h2>
+      <div id="modalBody"></div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" onclick="closeModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/matching.js"></script>
+  <script>
+    const session = requireAuth('leader');
+    if (!session) throw new Error('auth');
+
+    document.getElementById('userName').textContent = session.name;
+    document.getElementById('userAvatar').textContent = session.name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase();
+
+    function logout() { setSession(null); location.href = '../login/index.html'; }
+
+    let lastMatch = null;
+    let lastProject = null;
+    let selectedIds = new Set();
+
+    const ROLE_PRESETS = [
+      { name: 'Frontend Developer', skills: 'JavaScript, React, HTML/CSS' },
+      { name: 'Backend Developer', skills: 'Python, Node.js, API Design' },
+      { name: 'UI/UX Designer', skills: 'Figma, UI Design, Prototyping' },
+      { name: 'AI/ML Developer', skills: 'Python, Machine Learning, TensorFlow' },
+      { name: 'Database Developer', skills: 'SQL, PostgreSQL, MongoDB' }
+    ];
+
+    function addRoleRow(data) {
+      const c = document.getElementById('rolesContainer');
+      const row = document.createElement('div');
+      row.className = 'role-row';
+      row.innerHTML = `
+        <div class="field" style="margin:0">
+          <label>Role name</label>
+          <input type="text" class="role-name" value="${data?.name || ''}" placeholder="e.g. Frontend Developer" required />
+        </div>
+        <div class="field" style="margin:0">
+          <label>Required skills (comma-separated)</label>
+          <input type="text" class="role-skills" value="${data?.skills || ''}" placeholder="React, JavaScript, CSS" required />
+        </div>
+        <div class="field" style="margin:0">
+          <label>Count</label>
+          <input type="number" class="role-count" min="1" max="10" value="${data?.count || 1}" />
+        </div>
+        <div class="field" style="margin:0">
+          <label>Min level</label>
+          <input type="number" class="role-min" min="0" max="100" value="${data?.minLevel || document.getElementById('minProf').value || 60}" />
+        </div>
+        <button type="button" class="btn btn-danger btn-sm" onclick="this.parentElement.remove()">✕</button>
+      `;
+      c.appendChild(row);
+    }
+
+    function loadExample() {
+      document.getElementById('projectName').value = 'AI Healthcare Application';
+      document.getElementById('projectDesc').value = 'Develop an AI-powered healthcare application with a web interface, backend APIs, ML models for diagnosis support, and a polished UI/UX.';
+      document.getElementById('teamSize').value = 4;
+      document.getElementById('prefExp').value = 'Intermediate';
+      document.getElementById('minProf').value = 70;
+      document.getElementById('rolesContainer').innerHTML = '';
+      ROLE_PRESETS.slice(0, 4).forEach(r => addRoleRow({ ...r, count: 1, minLevel: 70 }));
+    }
+
+    // Start with one empty role
+    addRoleRow();
+
+    document.getElementById('reqForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const roles = [];
+      document.querySelectorAll('.role-row').forEach(row => {
+        const name = row.querySelector('.role-name').value.trim();
+        const skillsRaw = row.querySelector('.role-skills').value.trim();
+        const count = parseInt(row.querySelector('.role-count').value, 10) || 1;
+        const minLevel = parseInt(row.querySelector('.role-min').value, 10) || 0;
+        if (!name || !skillsRaw) return;
+        const skills = skillsRaw.split(',').map(s => s.trim()).filter(Boolean).map(s => ({ name: s, minLevel }));
+        roles.push({ name, skills, count, minLevel });
+      });
+      if (!roles.length) {
+        toast('Add at least one role with skills.');
+        return;
+      }
+
+      const projectReq = {
+        name: document.getElementById('projectName').value.trim(),
+        description: document.getElementById('projectDesc').value.trim(),
+        teamSize: parseInt(document.getElementById('teamSize').value, 10),
+        preferredExperience: document.getElementById('prefExp').value,
+        additionalRequirements: document.getElementById('additional').value.trim(),
+        roles,
+        leaderId: session.id
+      };
+
+      document.getElementById('formCard').classList.add('hidden');
+      document.getElementById('resultsSection').classList.add('hidden');
+      document.getElementById('loadingCard').classList.remove('hidden');
+
+      // Simulate analysis delay for UX
+      await new Promise(r => setTimeout(r, 900));
+
+      const members = await getTeamCandidates();
+      let filtered = members;
+      if (projectReq.preferredExperience) {
+        // soft filter: prefer matching exp but don't exclude
+      }
+
+      lastMatch = SkillSyncMatching.runMatching(projectReq, members);
+      lastProject = saveProject({
+        ...projectReq,
+        leaderId: session.id,
+        matchSnapshot: {
+          analysed: lastMatch.analysed,
+          shortlisted: lastMatch.shortlisted,
+          recommendedIds: lastMatch.recommended.map(r => r.memberId)
+        }
+      });
+
+      // Persist shortlist entries
+      lastMatch.recommended.forEach(r => {
+        saveShortlist({
+          projectId: lastProject.id,
+          memberId: r.memberId,
+          role: r.assignedRole,
+          matchScore: r.overall,
+          breakdown: r.breakdown,
+          status: 'recommended'
+        });
+      });
+
+      document.getElementById('loadingCard').classList.add('hidden');
+      showResults();
+    });
+
+    function showResults() {
+      const m = lastMatch;
+      document.getElementById('resultsSection').classList.remove('hidden');
+      document.getElementById('resAnalysed').textContent = m.analysed;
+      document.getElementById('resShort').textContent = m.shortlisted;
+      document.getElementById('resRec').textContent = m.recommended.length;
+      const coverVals = Object.values(m.coverage);
+      const avgCover = coverVals.length
+        ? Math.round(coverVals.reduce((s, c) => s + c.percent, 0) / coverVals.length)
+        : 0;
+      document.getElementById('resCover').textContent = avgCover + '%';
+
+      // Recommended
+      selectedIds = new Set(m.recommended.map(r => r.memberId));
+      document.getElementById('recommendedTeam').innerHTML = m.recommended.map(r => candidateCard(r, true)).join('') ||
+        '<p class="empty-state">No suitable candidates found for the required roles. Try lowering min proficiency or broadening skills.</p>';
+
+      // Missing
+      const miss = document.getElementById('missingRoles');
+      if (m.missingSkills.length) {
+        miss.innerHTML = '<p style="color:var(--warning);font-size:13px">⚠ Gaps: ' +
+          m.missingSkills.map(x => `${x.role} (need ${x.needed} more)`).join(', ') + '</p>';
+      } else {
+        miss.innerHTML = '<p style="color:var(--success);font-size:13px">✓ All required roles covered in the recommendation.</p>';
+      }
+
+      // Coverage
+      document.getElementById('coverageList').innerHTML = Object.entries(m.coverage).map(([name, c]) => `
+        <div class="coverage-item">
+          <span class="name">${escapeHtml(name)}</span>
+          <div class="bar"><div class="fill" style="width:${c.percent}%"></div></div>
+          <span class="pct">${c.filled}/${c.needed}</span>
+        </div>
+      `).join('');
+
+      // Filter options
+      const skills = new Set();
+      const depts = new Set();
+      m.rankedAll.forEach(c => {
+        (c.member.skills || []).forEach(s => skills.add(s.name));
+        if (c.member.department) depts.add(c.member.department);
+      });
+      document.getElementById('filterSkill').innerHTML = '<option value="">All skills</option>' +
+        [...skills].sort().map(s => `<option>${escapeHtml(s)}</option>`).join('');
+      document.getElementById('filterDept').innerHTML = '<option value="">All departments</option>' +
+        [...depts].sort().map(s => `<option>${escapeHtml(s)}</option>`).join('');
+
+      renderRanked();
+    }
+
+    function renderRanked() {
+      if (!lastMatch) return;
+      let list = [...lastMatch.rankedAll];
+      const q = document.getElementById('filterSearch').value.toLowerCase();
+      const skill = document.getElementById('filterSkill').value;
+      const exp = document.getElementById('filterExp').value;
+      const dept = document.getElementById('filterDept').value;
+      const sort = document.getElementById('filterSort').value;
+
+      if (q) list = list.filter(c => c.member.name.toLowerCase().includes(q));
+      if (skill) list = list.filter(c => (c.member.skills || []).some(s => s.name === skill));
+      if (exp) list = list.filter(c => c.member.experienceLevel === exp);
+      if (dept) list = list.filter(c => c.member.department === dept);
+      if (sort === 'name') list.sort((a, b) => a.member.name.localeCompare(b.member.name));
+      else list.sort((a, b) => b.overall - a.overall);
+
+      document.getElementById('rankedList').innerHTML = list.slice(0, 24).map(c => candidateCard(c, false)).join('') ||
+        '<p class="empty-state">No candidates match these filters.</p>';
+    }
+
+    function candidateCard(c, isRec) {
+      const m = c.member;
+      const scoreClass = c.overall >= 75 ? 'high' : c.overall >= 50 ? 'mid' : 'low';
+      const role = c.assignedRole || c.bestRole || c.role || '—';
+      const selected = selectedIds.has(m.id);
+      const skillsHtml = (m.skills || []).slice(0, 6).map(s => {
+        const matched = (c.breakdown?.skillDetails || []).some(d => d.matched && d.skill.toLowerCase().includes(s.name.toLowerCase().slice(0, 4)));
+        return `<span class="skill-tag${matched ? ' matched' : ''}" title="${s.verified ? 'Verified by assessment' : 'Provisional skill level — assessment not completed'}">${escapeHtml(s.name)} ${s.level}${s.verified ? '' : ' *'}</span>`;
+      }).join('');
+
+      return `<div class="candidate-card${selected ? ' selected' : ''}" data-id="${m.id}">
+        <div class="head">
+          <div class="avatar">${initials(m.name)}</div>
+          <div class="info">
+            <h3>${escapeHtml(m.name)}</h3>
+            <p>${escapeHtml(m.college)} · ${escapeHtml(m.department)} · Y${m.year || '—'}</p>
+          </div>
+          <div style="text-align:right">
+            <div class="match-score ${scoreClass}">${c.overall}%</div>
+            <div style="font-size:11px;color:var(--muted)">${escapeHtml(role)}</div>
+          </div>
+        </div>
+        <div class="skill-tags">${skillsHtml}</div>
+        <div class="breakdown">
+          <div class="item">Skills <strong>${c.breakdown?.skill ?? '—'}%</strong></div>
+          <div class="item">Assessment <strong>${c.breakdown?.assessment ?? '—'}%</strong></div>
+          <div class="item">Experience <strong>${c.breakdown?.experience ?? '—'}%</strong></div>
+          <div class="item">Relevance <strong>${c.breakdown?.relevance ?? '—'}%</strong></div>
+        </div>
+        <div class="progress-bar"><div class="fill" style="width:${c.overall}%"></div></div>
+        <div class="card-actions">
+          <button class="btn btn-ghost btn-sm" onclick="viewProfile('${m.id}')">View profile</button>
+          <button class="btn btn-outline btn-sm" onclick="toggleSelect('${m.id}', '${escapeHtml(role)}')">${selected ? 'Remove' : 'Add to team'}</button>
+          <button class="btn btn-accent btn-sm" onclick="sendInvite('${m.id}', '${escapeHtml(role)}', ${c.overall})">Invite</button>
+        </div>
+      </div>`;
+    }
+
+    function toggleSelect(id, role) {
+      if (selectedIds.has(id)) selectedIds.delete(id);
+      else selectedIds.add(id);
+      if (lastMatch) {
+        document.getElementById('recommendedTeam').innerHTML =
+          lastMatch.recommended.map(r => candidateCard(r, true)).join('');
+        renderRanked();
+      }
+    }
+
+    function sendInvite(memberId, role, score) {
+      if (!lastProject) { toast('Run matching first.'); return; }
+      const res = createInvitation({
+        projectId: lastProject.id,
+        memberId,
+        leaderId: session.id,
+        role,
+        matchScore: score
+      });
+      if (res.error) toast(res.error);
+      else toast('Invitation sent.');
+    }
+
+    function saveAndInviteRecommended() {
+      if (!lastProject || !lastMatch) return;
+      let sent = 0, skipped = 0;
+      lastMatch.recommended.forEach(r => {
+        if (!selectedIds.has(r.memberId)) return;
+        const res = createInvitation({
+          projectId: lastProject.id,
+          memberId: r.memberId,
+          leaderId: session.id,
+          role: r.assignedRole,
+          matchScore: r.overall
+        });
+        if (res.error) skipped++;
+        else sent++;
+      });
+      toast(`Invitations: ${sent} sent${skipped ? `, ${skipped} already pending` : ''}.`);
+    }
+
+    function viewProfile(id) {
+      // Recommended candidates may come from the shared backend and therefore
+      // may not exist in this browser's local getUsers() collection.
+      const sameId = value => String(value) === String(id);
+      const matchedCandidate = lastMatch && [
+        ...(lastMatch.recommended || []),
+        ...(lastMatch.rankedAll || [])
+      ].find(candidate => sameId(candidate.memberId ?? candidate.member?.id));
+      const m = matchedCandidate?.member || getUserById(id);
+      if (!m) {
+        toast('Profile details are unavailable. Please refresh the team recommendations and try again.');
+        return;
+      }
+      document.getElementById('modalName').textContent = m.name || 'Member profile';
+      document.getElementById('modalBody').innerHTML = `
+        <p style="color:var(--muted);margin-bottom:12px">${escapeHtml(m.college)} · ${escapeHtml(m.department)} · Year ${m.year} · ${escapeHtml(m.experienceLevel)}</p>
+        <p style="font-size:13px;margin-bottom:8px"><strong>Skills</strong></p>
+        <div class="skill-tags">${(m.skills||[]).map(s => `<span class="skill-tag">${escapeHtml(s.name)} · ${s.level}</span>`).join('')}</div>
+        <p style="font-size:13px;margin:16px 0 8px"><strong>Assessments</strong></p>
+        <p style="font-size:13px;color:var(--muted)">Coding ${m.assessments?.coding||0} · Practical ${m.assessments?.practical||0} · Problem-solving ${m.assessments?.problemSolving||0}</p>
+        <p style="font-size:13px;margin:16px 0 8px"><strong>Projects</strong></p>
+        ${(m.projects||[]).map(p => `<div style="font-size:13px;margin-bottom:8px"><strong>${escapeHtml(p.title)}</strong><br/><span style="color:var(--muted)">${escapeHtml((p.tech||[]).join(', '))}</span><br/>${escapeHtml(p.desc||'')}</div>`).join('') || '<p style="color:var(--muted);font-size:13px">None listed</p>'}
+        <p style="margin-top:12px;font-size:13px">
+          ${m.github ? `<a href="${escapeHtml(m.github)}" target="_blank" style="color:var(--accent)">GitHub</a>` : ''}
+          ${m.linkedin ? ` · <a href="${escapeHtml(m.linkedin)}" target="_blank" style="color:var(--accent)">LinkedIn</a>` : ''}
+        </p>
+      `;
+      document.getElementById('profileModal').classList.remove('hidden');
+    }
+
+    function closeModal() { document.getElementById('profileModal').classList.add('hidden'); }
+    document.getElementById('profileModal').addEventListener('click', e => {
+      if (e.target.id === 'profileModal') closeModal();
+    });
+
+    function backToForm() {
+      document.getElementById('resultsSection').classList.add('hidden');
+      document.getElementById('formCard').classList.remove('hidden');
+    }
+
+    function initials(name) {
+      return (name || '?').split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase();
+    }
+    function escapeHtml(s) {
+      const d = document.createElement('div');
+      d.textContent = s || '';
+      return d.innerHTML;
+    }
+    function toast(msg) {
+      const t = document.createElement('div');
+      t.className = 'toast';
+      t.textContent = msg;
+      document.body.appendChild(t);
+      setTimeout(() => t.remove(), 3200);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+Which SQL statement retrieves rows?|SELECT|WHERE|ORDER BY|DISTINCT
+Which clause filters rows?|WHERE|COUNT(*)|GROUP BY|AND
+Which clause sorts results?|ORDER BY|LIKE|%|INSERT
+Which keyword removes duplicate result rows?|DISTINCT|UPDATE|DELETE|PRIMARY KEY
+Which function counts rows?|COUNT(*)|IS NULL|INNER JOIN|INTEGER
+Which clause groups rows?|GROUP BY|HAVING|LIMIT|CREATE TABLE
+Which keyword combines conditions where both must be true?|AND|BETWEEN|SELECT|WHERE
+Which operator matches a pattern?|LIKE|ORDER BY|DISTINCT|COUNT(*)
+Which wildcard matches any sequence in LIKE?|%|GROUP BY|AND|LIKE
+Which statement adds a row?|INSERT|%|UPDATE|DELETE
+Which statement changes existing rows?|UPDATE|PRIMARY KEY|IS NULL|INNER JOIN
+Which statement removes rows?|DELETE|INTEGER|HAVING|LIMIT
+Which constraint uniquely identifies a row?|PRIMARY KEY|CREATE TABLE|BETWEEN|SELECT
+Which keyword tests for missing values?|IS NULL|WHERE|ORDER BY|DISTINCT
+Which join returns matching rows from both tables?|INNER JOIN|COUNT(*)|GROUP BY|AND
+Which data type stores whole numbers?|INTEGER|LIKE|%|INSERT
+Which clause filters grouped results?|HAVING|UPDATE|DELETE|PRIMARY KEY
+Which keyword limits returned rows in many SQL dialects?|LIMIT|IS NULL|INNER JOIN|INTEGER
+Which statement creates a table?|CREATE TABLE|HAVING|LIMIT|BETWEEN
+Which operator checks a range inclusively?|BETWEEN|SELECT|WHERE|ORDER BY

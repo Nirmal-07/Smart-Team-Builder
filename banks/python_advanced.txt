@@ -1,0 +1,20 @@
+What is the Global Interpreter Lock in CPython?|a lock limiting simultaneous Python bytecode execution|memoization|run awaitables concurrently|an object defining attribute access methods
+What does functools.lru_cache provide?|memoization|instance attribute storage|the order bases are searched for attributes|class creation
+What does asyncio.gather() do?|run awaitables concurrently|keeping an object alive solely through the reference|context manager protocol|a lazy slice iterator
+What is a descriptor?|an object defining attribute access methods|match and case|structural subtyping|a computation that can suspend and resume
+What does __slots__ commonly restrict?|instance attribute storage|a name in an enclosing function scope|recursively copying nested objects|references to enclosing-scope variables
+What is method resolution order?|the order bases are searched for attributes|fallback handling for missing attributes|high-level thread and process executors|average cost over a sequence of operations
+What does a metaclass customize?|class creation|iteration to a subgenerator or iterable|a lock limiting simultaneous Python bytecode execution|memoization
+What does weakref.ref() avoid?|keeping an object alive solely through the reference|run awaitables concurrently|an object defining attribute access methods|instance attribute storage
+What is the purpose of __enter__ and __exit__?|context manager protocol|the order bases are searched for attributes|class creation|keeping an object alive solely through the reference
+What does itertools.islice() return?|a lazy slice iterator|context manager protocol|match and case|structural subtyping
+What is structural pattern matching introduced with?|match and case|a computation that can suspend and resume|a name in an enclosing function scope|recursively copying nested objects
+What does typing.Protocol support?|structural subtyping|references to enclosing-scope variables|fallback handling for missing attributes|high-level thread and process executors
+What is a coroutine?|a computation that can suspend and resume|average cost over a sequence of operations|iteration to a subgenerator or iterable|a lock limiting simultaneous Python bytecode execution
+What does nonlocal bind to?|a name in an enclosing function scope|memoization|run awaitables concurrently|an object defining attribute access methods
+What is copy.deepcopy used for?|recursively copying nested objects|instance attribute storage|the order bases are searched for attributes|class creation
+What does a closure retain?|references to enclosing-scope variables|keeping an object alive solely through the reference|context manager protocol|a lazy slice iterator
+What is the purpose of __getattr__?|fallback handling for missing attributes|match and case|structural subtyping|a computation that can suspend and resume
+What does concurrent.futures provide?|high-level thread and process executors|a name in an enclosing function scope|recursively copying nested objects|references to enclosing-scope variables
+What is amortized analysis?|average cost over a sequence of operations|fallback handling for missing attributes|high-level thread and process executors|iteration to a subgenerator or iterable
+What does yield from delegate?|iteration to a subgenerator or iterable|a lock limiting simultaneous Python bytecode execution|memoization|run awaitables concurrently

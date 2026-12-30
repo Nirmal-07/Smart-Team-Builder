@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkillSync | Sign In</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<main class="scene" id="scene"
+  data-lamp="off" data-temp="pink">
+
+  <a href="../index.html" class="back-home" aria-label="Back to SkillSync home">
+    ← SkillSync
+  </a>
+
+  <button type="button" class="mood-btn" id="moodBtn">
+    <span class="mood-dot"></span>
+    <span id="moodLabel">Pink glow</span>
+  </button>
+
+  <div class="stage">
+
+    <div class="lamp">
+
+      <div class="shade"></div>
+      <div class="bulb"></div>
+      <div class="cone"></div>
+
+      <div class="cord-wrap"
+        id="cord"
+        role="button"
+        tabindex="0"
+        aria-label="Pull cord to toggle lamp"
+        aria-pressed="false">
+
+        <div class="cord-line"></div>
+        <div class="cord-knob"></div>
+        <span class="cord-hint">Pull cord</span>
+
+      </div>
+
+      <div class="stem"></div>
+      <div class="base"></div>
+
+    </div>
+
+    <section class="panel"
+      id="panel"
+      aria-label="Sign in form"
+      inert>
+
+      <h1 id="title">Sign in</h1>
+
+      <p class="subtitle" id="subtitle">
+        Pull the cord to turn the lamp on or off.
+      </p>
+
+      <form id="form" novalidate>
+
+        <!-- Name field (shown only on Create account) -->
+        <div class="field" id="nameField" hidden>
+          <label for="fullName">Full name</label>
+          <input
+            type="text"
+            id="fullName"
+            placeholder="Your full name"
+            autocomplete="name">
+        </div>
+
+        <div class="field">
+          <label for="email">Email address</label>
+          <input
+            type="email"
+            id="email"
+            placeholder="you@college.edu"
+            autocomplete="email"
+            required>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            placeholder="At least 6 characters"
+            autocomplete="current-password"
+            required>
+        </div>
+
+        <!-- Role selector -->
+        <div class="field role-field" id="roleField">
+          <span class="role-label">I am a</span>
+          <div class="role-options" role="radiogroup" aria-label="Select your role">
+            <label class="role-card">
+              <input type="radio" name="role" value="leader" id="roleLeader">
+              <span class="role-card-inner">
+                <span class="role-icon" aria-hidden="true">★</span>
+                <span class="role-title">Team Leader</span>
+                <span class="role-desc">Create projects & build teams</span>
+              </span>
+            </label>
+            <label class="role-card">
+              <input type="radio" name="role" value="member" id="roleMember" checked>
+              <span class="role-card-inner">
+                <span class="role-icon" aria-hidden="true">◆</span>
+                <span class="role-title">Student</span>
+                <span class="role-desc">Assess skills & join teams</span>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <button type="submit"
+          class="submit-btn"
+          id="submitBtn">
+          Sign in
+        </button>
+
+        <p class="status"
+          id="status"
+          aria-live="polite"></p>
+
+      </form>
+
+      <p class="switch-row">
+        <span id="switchText">No account yet?</span>
+        <button type="button"
+          class="switch-btn"
+          id="switchBtn">
+          Create account
+        </button>
+      </p>
+
+    </section>
+
+  </div>
+
+</main>
+
+<script src="../js/data.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

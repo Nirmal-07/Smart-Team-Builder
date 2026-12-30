@@ -1,0 +1,20 @@
+What is supervised learning?|learning from labeled examples|an input variable used by a model|the target value a model learns to predict|predicting a category
+What is a feature?|an input variable used by a model|predicting a numeric value|data used to fit a model|held-out data used to evaluate a model
+What is a label?|the target value a model learns to predict|learning training details that do not generalize|failing to capture patterns in the data|the fraction of predictions that are correct
+What is classification?|predicting a category|grouping similar examples without labels|a model's output for an input|cleaning and transforming data before modeling
+What is regression?|predicting a numeric value|an absent or unknown data entry|a learned mapping from inputs to outputs|one pass through the training dataset
+What is a training set?|data used to fit a model|a model made of connected computational units|a table comparing predicted and actual classes|a collection of data examples
+What is a test set?|held-out data used to evaluate a model|using a trained model to produce outputs|learning from labeled examples|an input variable used by a model
+What is overfitting?|learning training details that do not generalize|the target value a model learns to predict|predicting a category|predicting a numeric value
+What is underfitting?|failing to capture patterns in the data|data used to fit a model|held-out data used to evaluate a model|learning training details that do not generalize
+What is accuracy?|the fraction of predictions that are correct|failing to capture patterns in the data|grouping similar examples without labels|a model's output for an input
+What is clustering?|grouping similar examples without labels|cleaning and transforming data before modeling|an absent or unknown data entry|a learned mapping from inputs to outputs
+What is a prediction?|a model's output for an input|one pass through the training dataset|a model made of connected computational units|a table comparing predicted and actual classes
+What is data preprocessing?|cleaning and transforming data before modeling|a collection of data examples|using a trained model to produce outputs|learning from labeled examples
+What is a missing value?|an absent or unknown data entry|an input variable used by a model|the target value a model learns to predict|predicting a category
+What is a model?|a learned mapping from inputs to outputs|predicting a numeric value|data used to fit a model|held-out data used to evaluate a model
+What is an epoch?|one pass through the training dataset|learning training details that do not generalize|failing to capture patterns in the data|the fraction of predictions that are correct
+What is a neural network?|a model made of connected computational units|grouping similar examples without labels|a model's output for an input|cleaning and transforming data before modeling
+What is a confusion matrix?|a table comparing predicted and actual classes|an absent or unknown data entry|a learned mapping from inputs to outputs|one pass through the training dataset
+What is a dataset?|a collection of data examples|a model made of connected computational units|a table comparing predicted and actual classes|using a trained model to produce outputs
+What is inference?|using a trained model to produce outputs|learning from labeled examples|an input variable used by a model|the target value a model learns to predict

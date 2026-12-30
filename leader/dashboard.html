@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leader Dashboard | SkillSync</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/app.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="logo">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        </div>
+        <span>Skill<em>Sync</em></span>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">Overview</div>
+        <a class="nav-link active" href="dashboard.html">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-4 0a1 1 0 01-1-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 01-1 1h-2z"/></svg>
+          Dashboard
+        </a>
+        <a class="nav-link" href="projects.html">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+          My Projects
+        </a>
+        <div class="nav-section">Team Formation</div>
+        <a class="nav-link" href="team-builder.html">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+          AI Team Builder
+        </a>
+        <a class="nav-link" href="shortlist.html">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
+          Shortlisted
+        </a>
+        <a class="nav-link" href="teams.html">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          My Teams
+        </a>
+        <div class="nav-section">Account</div>
+        <a class="nav-link" href="profile.html">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+          Profile & Settings
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-chip" id="userChip">
+          <div class="avatar" id="userAvatar">TL</div>
+          <div class="meta">
+            <div class="name" id="userName">—</div>
+            <div class="role">Team Leader</div>
+          </div>
+        </div>
+        <button class="btn btn-ghost btn-sm" style="width:100%;margin-top:8px" onclick="logout()">Sign out</button>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div style="display:flex;align-items:center;gap:12px">
+          <button class="menu-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+          <h1>Dashboard</h1>
+        </div>
+        <div class="topbar-actions">
+          <a href="team-builder.html" class="btn btn-accent btn-sm">+ AI Team Builder</a>
+        </div>
+      </header>
+
+      <div class="content">
+        <div class="stats-grid" id="stats">
+          <div class="stat-card"><div class="label">Registered Members</div><div class="value" id="statMembers">0</div><div class="hint">In SkillSync database</div></div>
+          <div class="stat-card"><div class="label">Available Members</div><div class="value" id="statAvailable">0</div><div class="hint">Open to join teams</div></div>
+          <div class="stat-card"><div class="label">My Projects</div><div class="value" id="statProjects">0</div><div class="hint">Created by you</div></div>
+          <div class="stat-card"><div class="label">Pending Invitations</div><div class="value" id="statPending">0</div><div class="hint">Awaiting response</div></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Quick Actions</h2>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:12px">
+            <a href="team-builder.html" class="btn btn-accent">Build a Team with AI</a>
+            <a href="projects.html" class="btn btn-outline">View My Projects</a>
+            <a href="shortlist.html" class="btn btn-ghost">Review Shortlist</a>
+            <a href="teams.html" class="btn btn-ghost">Manage Teams</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Recent Projects</h2>
+            <a href="projects.html" class="btn btn-ghost btn-sm">View all</a>
+          </div>
+          <div id="recentProjects" class="table-wrap">
+            <p class="empty-state" style="padding:24px">No projects yet. Start with the AI Team Builder.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Pending Invitations</h2>
+          </div>
+          <div id="pendingInvites">
+            <p class="empty-state" style="padding:24px">No pending invitations.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script>
+    const session = requireAuth('leader');
+    if (!session) throw new Error('auth');
+
+    document.getElementById('userName').textContent = session.name;
+    document.getElementById('userAvatar').textContent = session.name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase();
+
+    function logout() {
+      setSession(null);
+      window.location.href = '../login/index.html';
+    }
+
+    function load() {
+      const members = getMembers();
+      const available = members.filter(m => m.availability !== false);
+      const projects = getProjectsByLeader(session.id);
+      const invites = getInvitationsByLeader(session.id).filter(i => i.status === 'pending');
+
+      document.getElementById('statMembers').textContent = members.length;
+      document.getElementById('statAvailable').textContent = available.length;
+      document.getElementById('statProjects').textContent = projects.length;
+      document.getElementById('statPending').textContent = invites.length;
+
+      // Recent projects
+      const rp = document.getElementById('recentProjects');
+      if (projects.length) {
+        const rows = projects.slice().reverse().slice(0, 5).map(p => {
+          const team = getTeamByProject(p.id);
+          const memberCount = team ? team.members.length : 0;
+          return `<tr>
+            <td><strong>${escapeHtml(p.name)}</strong></td>
+            <td><span class="badge badge-muted">${p.status || 'open'}</span></td>
+            <td>${memberCount} / ${p.teamSize || '—'}</td>
+            <td>${new Date(p.createdAt).toLocaleDateString()}</td>
+            <td><a href="team-builder.html?project=${p.id}" class="btn btn-ghost btn-sm">Open</a></td>
+          </tr>`;
+        }).join('');
+        rp.innerHTML = `<table><thead><tr><th>Project</th><th>Status</th><th>Team</th><th>Created</th><th></th></tr></thead><tbody>${rows}</tbody></table>`;
+      }
+
+      // Pending invites
+      const pi = document.getElementById('pendingInvites');
+      if (invites.length) {
+        pi.innerHTML = `<table><thead><tr><th>Member</th><th>Project</th><th>Role</th><th>Match</th><th>Sent</th></tr></thead><tbody>` +
+          invites.map(i => {
+            const m = getUserById(i.memberId);
+            const p = getProjectById(i.projectId);
+            return `<tr>
+              <td>${escapeHtml(m ? m.name : i.memberId)}</td>
+              <td>${escapeHtml(p ? p.name : '—')}</td>
+              <td>${escapeHtml(i.role || '—')}</td>
+              <td><span class="match-score high">${i.matchScore || 0}%</span></td>
+              <td>${new Date(i.createdAt).toLocaleDateString()}</td>
+            </tr>`;
+          }).join('') + `</tbody></table>`;
+      }
+    }
+
+    function escapeHtml(s) {
+      const d = document.createElement('div');
+      d.textContent = s || '';
+      return d.innerHTML;
+    }
+
+    load();
+  </script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+Which comprehension creates squares from 0 through 3?|[x*x for x in range(4)]|0|except|index-value pairs
+What does dict.get('x', 0) return when x is absent?|0|/|positional arguments|keyword arguments
+Which block handles an exception?|except|read()|values lazily|yield
+What does enumerate(items) provide?|index-value pairs|initialize an instance|import|index 4
+Which operator performs set union?|/|in|pairs corresponding elements|frozenset
+What does *args collect?|positional arguments|a new sorted list|finally|False
+What does **kwargs collect?|keyword arguments|resource setup and cleanup|[x*x for x in range(4)]|0
+Which method reads a whole file as text?|read()|except|index-value pairs|/
+What does a generator yield?|values lazily|positional arguments|keyword arguments|read()
+Which keyword creates a generator function?|yield|values lazily|initialize an instance|import
+What is the purpose of __init__?|initialize an instance|index 4|in|pairs corresponding elements
+Which statement imports a module?|import|frozenset|a new sorted list|finally
+What does list slicing [1:4] exclude?|index 4|False|resource setup and cleanup|[x*x for x in range(4)]
+Which expression tests membership?|in|0|except|index-value pairs
+What does zip(a, b) do?|pairs corresponding elements|/|positional arguments|keyword arguments
+Which data type is immutable and hashable?|frozenset|read()|values lazily|yield
+What does sorted() return?|a new sorted list|initialize an instance|import|index 4
+Which clause runs whether or not an exception occurs?|finally|in|pairs corresponding elements|frozenset
+What is the result of bool([])?|False|a new sorted list|finally|resource setup and cleanup
+What does a context manager commonly manage?|resource setup and cleanup|[x*x for x in range(4)]|0|except

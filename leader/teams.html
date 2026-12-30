@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Teams | SkillSync</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/app.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand"><div class="logo"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></div><span>Skill<em>Sync</em></span></div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">Overview</div>
+        <a class="nav-link" href="dashboard.html">Dashboard</a>
+        <a class="nav-link" href="projects.html">My Projects</a>
+        <div class="nav-section">Team Formation</div>
+        <a class="nav-link" href="team-builder.html">AI Team Builder</a>
+        <a class="nav-link" href="shortlist.html">Shortlisted</a>
+        <a class="nav-link active" href="teams.html">My Teams</a>
+        <div class="nav-section">Account</div>
+        <a class="nav-link" href="profile.html">Profile & Settings</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-chip"><div class="avatar" id="userAvatar">TL</div><div class="meta"><div class="name" id="userName">—</div><div class="role">Team Leader</div></div></div>
+        <button class="btn btn-ghost btn-sm" style="width:100%;margin-top:8px" onclick="logout()">Sign out</button>
+      </div>
+    </aside>
+    <div class="main">
+      <header class="topbar">
+        <div style="display:flex;align-items:center;gap:12px">
+          <button class="menu-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+          <h1>My Teams</h1>
+        </div>
+      </header>
+      <div class="content">
+        <div class="card">
+          <div class="card-header"><h2>Invitation status</h2></div>
+          <div id="invites"></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h2>Formed teams</h2></div>
+          <div id="teams"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../js/data.js"></script>
+  <script>
+    const session = requireAuth('leader');
+    if (!session) throw new Error('auth');
+    document.getElementById('userName').textContent = session.name;
+    document.getElementById('userAvatar').textContent = session.name.split(' ').map(n => n[0]).join('').slice(0,2).toUpperCase();
+    function logout(){ setSession(null); location.href='../login/index.html'; }
+
+    const invites = getInvitationsByLeader(session.id).slice().reverse();
+    const invEl = document.getElementById('invites');
+    if (!invites.length) {
+      invEl.innerHTML = '<p class="empty-state" style="padding:20px">No invitations sent yet.</p>';
+    } else {
+      invEl.innerHTML = `<table><thead><tr><th>Member</th><th>Project</th><th>Role</th><th>Match</th><th>Status</th><th>Date</th></tr></thead><tbody>` +
+        invites.map(i => {
+          const m = getUserById(i.memberId);
+          const p = getProjectById(i.projectId);
+          const badge = i.status === 'accepted' ? 'badge-success' : i.status === 'rejected' ? 'badge-danger' : 'badge-warning';
+          return `<tr>
+            <td>${esc(m?.name||i.memberId)}</td>
+            <td>${esc(p?.name||'—')}</td>
+            <td>${esc(i.role)}</td>
+            <td>${i.matchScore||0}%</td>
+            <td><span class="badge ${badge}">${esc(i.status)}</span></td>
+            <td>${new Date(i.createdAt).toLocaleDateString()}</td>
+          </tr>`;
+        }).join('') + '</tbody></table>';
+    }
+
+    const teams = getTeamsForLeader(session.id);
+    const tEl = document.getElementById('teams');
+    if (!teams.length) {
+      tEl.innerHTML = '<p class="empty-state" style="padding:20px">No teams formed yet. Members appear here after they accept invitations.</p>';
+    } else {
+      tEl.innerHTML = teams.map(t => {
+        const p = getProjectById(t.projectId);
+        const members = t.members.map(tm => {
+          const u = getUserById(tm.memberId);
+          return `<tr><td>${esc(u?.name||tm.memberId)}</td><td>${esc(tm.role)}</td><td>${new Date(tm.joinedAt).toLocaleDateString()}</td></tr>`;
+        }).join('');
+        return `<div style="margin-bottom:20px">
+          <h3 style="font-size:15px;margin-bottom:8px">${esc(p?.name||t.projectId)} <span class="badge badge-muted">${esc(t.status)}</span></h3>
+          <table><thead><tr><th>Member</th><th>Role</th><th>Joined</th></tr></thead><tbody>${members}</tbody></table>
+        </div>`;
+      }).join('');
+    }
+    function esc(s){ const d=document.createElement('div'); d.textContent=s||''; return d.innerHTML; }
+  </script>
+</body>
+</html>

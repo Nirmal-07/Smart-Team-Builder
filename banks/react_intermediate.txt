@@ -1,0 +1,20 @@
+Why must hooks be called at the top level?|to preserve consistent hook call order|a computed value between renders|a function reference between renders|a reusable function that uses React hooks
+What does useMemo cache?|a computed value between renders|moving shared state to a common ancestor|passing props through intermediate components|memoizes a component render based on props
+What does useCallback cache?|a function reference between renders|undoing or releasing an effect before it reruns or unmounts|a callback using values from an older render|state updates through a reducer function
+What is a custom hook?|a reusable function that uses React hooks|to preserve item identity across updates|sharing values across a component tree|fallback UI while supported content is not ready
+What does lifting state up mean?|moving shared state to a common ancestor|a component that catches descendant render errors|a stable object with a current property|matching previous and next UI trees to update the DOM
+What is prop drilling?|passing props through intermediate components|renders children into another DOM node|rechecks certain behaviors to reveal bugs|form state driven by React props
+What does React.memo do?|memoizes a component render based on props|loading a component on demand|to preserve consistent hook call order|a computed value between renders
+What is a useEffect cleanup for?|undoing or releasing an effect before it reruns or unmounts|a function reference between renders|a reusable function that uses React hooks|moving shared state to a common ancestor
+What is a stale closure?|a callback using values from an older render|passing props through intermediate components|memoizes a component render based on props|undoing or releasing an effect before it reruns or unmounts
+What does useReducer provide?|state updates through a reducer function|a callback using values from an older render|to preserve item identity across updates|sharing values across a component tree
+Why should list keys be stable?|to preserve item identity across updates|fallback UI while supported content is not ready|a component that catches descendant render errors|a stable object with a current property
+What is Context used for?|sharing values across a component tree|matching previous and next UI trees to update the DOM|renders children into another DOM node|rechecks certain behaviors to reveal bugs
+What does Suspense coordinate?|fallback UI while supported content is not ready|form state driven by React props|loading a component on demand|to preserve consistent hook call order
+What is an error boundary?|a component that catches descendant render errors|a computed value between renders|a function reference between renders|a reusable function that uses React hooks
+What does useRef return?|a stable object with a current property|moving shared state to a common ancestor|passing props through intermediate components|memoizes a component render based on props
+What is reconciliation?|matching previous and next UI trees to update the DOM|undoing or releasing an effect before it reruns or unmounts|a callback using values from an older render|state updates through a reducer function
+What does createPortal do?|renders children into another DOM node|to preserve item identity across updates|sharing values across a component tree|fallback UI while supported content is not ready
+What does Strict Mode do in development?|rechecks certain behaviors to reveal bugs|a component that catches descendant render errors|a stable object with a current property|matching previous and next UI trees to update the DOM
+What is a controlled component?|form state driven by React props|renders children into another DOM node|rechecks certain behaviors to reveal bugs|loading a component on demand
+What does lazy() enable?|loading a component on demand|to preserve consistent hook call order|a computed value between renders|a function reference between renders

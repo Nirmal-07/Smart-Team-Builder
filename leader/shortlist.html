@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shortlisted | SkillSync</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/app.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand"><div class="logo"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></div><span>Skill<em>Sync</em></span></div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">Overview</div>
+        <a class="nav-link" href="dashboard.html">Dashboard</a>
+        <a class="nav-link" href="projects.html">My Projects</a>
+        <div class="nav-section">Team Formation</div>
+        <a class="nav-link" href="team-builder.html">AI Team Builder</a>
+        <a class="nav-link active" href="shortlist.html">Shortlisted</a>
+        <a class="nav-link" href="teams.html">My Teams</a>
+        <div class="nav-section">Account</div>
+        <a class="nav-link" href="profile.html">Profile & Settings</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-chip"><div class="avatar" id="userAvatar">TL</div><div class="meta"><div class="name" id="userName">—</div><div class="role">Team Leader</div></div></div>
+        <button class="btn btn-ghost btn-sm" style="width:100%;margin-top:8px" onclick="logout()">Sign out</button>
+      </div>
+    </aside>
+    <div class="main">
+      <header class="topbar">
+        <div style="display:flex;align-items:center;gap:12px">
+          <button class="menu-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+          <h1>Shortlisted Candidates</h1>
+        </div>
+      </header>
+      <div class="content">
+        <div class="card">
+          <div class="card-header"><h2>Saved from AI matching</h2></div>
+          <div id="list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../js/data.js"></script>
+  <script>
+    const session = requireAuth('leader');
+    if (!session) throw new Error('auth');
+    document.getElementById('userName').textContent = session.name;
+    document.getElementById('userAvatar').textContent = session.name.split(' ').map(n => n[0]).join('').slice(0,2).toUpperCase();
+    function logout(){ setSession(null); location.href='../login/index.html'; }
+
+    const myProjects = getProjectsByLeader(session.id).map(p => p.id);
+    const items = getShortlists().filter(s => myProjects.includes(s.projectId)).reverse();
+    const el = document.getElementById('list');
+
+    if (!items.length) {
+      el.innerHTML = '<div class="empty-state"><h3>No shortlist yet</h3><p>Run the AI Team Builder to generate recommendations.</p><a href="team-builder.html" class="btn btn-accent" style="margin-top:12px">AI Team Builder</a></div>';
+    } else {
+      el.innerHTML = `<table><thead><tr><th>Candidate</th><th>Project</th><th>Role</th><th>Match</th><th>Status</th><th></th></tr></thead><tbody>` +
+        items.map(s => {
+          const m = getUserById(s.memberId);
+          const p = getProjectById(s.projectId);
+          const scoreClass = (s.matchScore||0) >= 75 ? 'high' : (s.matchScore||0) >= 50 ? 'mid' : 'low';
+          return `<tr>
+            <td><strong>${esc(m?.name||s.memberId)}</strong><br/><span style="font-size:12px;color:var(--muted)">${esc(m?.department||'')}</span></td>
+            <td>${esc(p?.name||'—')}</td>
+            <td>${esc(s.role||'—')}</td>
+            <td><span class="match-score ${scoreClass}">${s.matchScore||0}%</span></td>
+            <td><span class="badge badge-primary">${esc(s.status||'recommended')}</span></td>
+            <td><button class="btn btn-accent btn-sm" onclick="invite('${s.projectId}','${s.memberId}','${esc(s.role)}',${s.matchScore||0})">Invite</button></td>
+          </tr>`;
+        }).join('') + '</tbody></table>';
+    }
+
+    function invite(projectId, memberId, role, score) {
+      const res = createInvitation({ projectId, memberId, leaderId: session.id, role, matchScore: score });
+      toast(res.error || 'Invitation sent.');
+    }
+    function esc(s){ const d=document.createElement('div'); d.textContent=s||''; return d.innerHTML; }
+    function toast(msg){ const t=document.createElement('div'); t.className='toast'; t.textContent=msg; document.body.appendChild(t); setTimeout(()=>t.remove(),3000); }
+  </script>
+</body>
+</html>

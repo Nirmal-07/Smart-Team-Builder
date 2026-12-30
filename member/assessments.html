@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assessments | SkillSync</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/app.css">
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar" id="sidebar">
+ <div class="sidebar-brand"><span>Skill<em>Sync</em></span></div>
+ <nav class="sidebar-nav"><a class="nav-link" href="dashboard.html">Dashboard</a><a class="nav-link" href="profile.html">My Profile</a><a class="nav-link active" href="assessments.html">Assessments</a><a class="nav-link" href="opportunities.html">Projects</a><a class="nav-link" href="invitations.html">Invitations</a><a class="nav-link" href="teams.html">My Teams</a></nav>
+</aside>
+<div class="main">
+ <header class="topbar"><button class="menu-toggle" onclick="sidebar.classList.toggle('open')">☰</button><h1>Assessments</h1><strong id="clock"></strong></header>
+ <div class="content" id="view"></div>
+</div>
+</div>
+<script src="../js/data.js"></script>
+<script>
+const session = requireAuth('member'), token = localStorage.getItem('ss_token');
+const view = document.getElementById('view'), clock = document.getElementById('clock'), sidebar = document.getElementById('sidebar');
+let test = null, timers = [];
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const card = h => `<div class="card">${h}</div>`;
+const skillKey = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+const skillLabel = s => ({htmlcss:'HTML & CSS', uiux:'UI/UX', machinelearning:'Machine Learning'}[skillKey(s)] || s);
+const grade = s => s >= 90 ? 'Excellent' : s >= 75 ? 'Very Good' : s >= 60 ? 'Good' : s >= 40 ? 'Basic' : 'Needs Improvement';
+const PASS_MARK = { Beginner: 50, Intermediate: 60, Advanced: 70 };
+
+async function call(path, body = {}) {
+  const r = await fetch('/api/' + path, {method:'POST', body:JSON.stringify({token, ...body})});
+  const d = await r.json();
+  if (!r.ok) throw new Error(d.error);
+  return d;
+}
+const result = a => `<p><b>${esc(skillLabel(a.skill))} · ${a.level}</b>: ${a.status}, ${a.score}/100 (${a.correct}/${a.total} correct)${a.status === 'Completed' ? ', ' + grade(a.score) : ''}</p>
+  <p>${a.reason ? 'Reason: ' + esc(a.reason) : a.verified ? 'Verified · passed (threshold ' + PASS_MARK[a.level] + ')' : 'Not verified · did not pass'} · ${new Date(a.completed * 1000).toLocaleString()}</p>`;
+
+function applyVerifiedToProfile(verifiedSkills) {
+  if (!verifiedSkills || !session) return;
+  const me = getUserById(session.id);
+  if (!me) return;
+  const skills = (me.skills || []).map(s => {
+    const key = skillKey(s.name);
+    let v = null;
+    for (const [sk, info] of Object.entries(verifiedSkills)) {
+      if (skillKey(sk) === key) { v = info; break; }
+    }
+    if (v) return { ...s, level: v.score, proficiency: v.level };
+    return { ...s, level: s.level || 0, proficiency: s.proficiency || 'Not Assessed' };
+  });
+  updateUser(me.id, { skills });
+}
+
+async function home() {
+  try {
+    const {attempts} = await call('history');
+    const skills = getUserById(session.id)?.skills || [];
+    if (!skills.length) {
+      view.innerHTML = card('<h2>No skills on your profile</h2><p>Add skills in <a href="profile.html">My Profile</a>, then return here to take assessments.</p>')
+        + card('<h2>Attempt history</h2>' + (attempts.map(result).join('') || '<p>No attempts yet.</p>'));
+      return;
+    }
+    view.innerHTML = skills.map((s, i) => {
+      const mine = attempts.filter(a => skillKey(a.skill) === skillKey(s.name));
+      const best = ['Advanced','Intermediate','Beginner'].find(l => mine.some(a => a.verified && a.level === l));
+      const bestScore = mine.filter(a => a.verified).reduce((m, a) => Math.max(m, a.score || 0), 0);
+      return card(`<div class="card-header"><h2>${esc(s.name)}</h2><button class="btn btn-accent btn-sm" data-i="${i}">Start assessment</button></div>
+        <p>Verified proficiency: <b>${best || 'Not Assessed'}</b>${bestScore ? ' · best score ' + bestScore + '/100' : ''} · Attempts: ${mine.length}</p>
+        <p style="color:var(--muted);font-size:13px">Choose any difficulty. Passing Intermediate or Advanced awards that proficiency regardless of prior self-declared level.</p>`);
+    }).join('') + card('<h2>Attempt history</h2>' + (attempts.map(result).join('') || '<p>No attempts yet.</p>'));
+    view.querySelectorAll('[data-i]').forEach(b => b.onclick = () => rules(skills[b.dataset.i]));
+  } catch (e) { view.innerHTML = card(esc(e.message) + '. The site must be run with <code>python server.py</code>.'); }
+}
+
+function rules(s) {
+  view.innerHTML = card(`<h2>${esc(s.name)}</h2>
+    <p>Select the difficulty you want to attempt. 20 questions, 100 marks, 20 minutes.</p>
+    <div class="field" style="max-width:280px;margin:16px 0">
+      <label>Difficulty</label>
+      <select id="diffLevel">
+        <option value="Beginner">Beginner (pass ≥ 50)</option>
+        <option value="Intermediate">Intermediate (pass ≥ 60)</option>
+        <option value="Advanced">Advanced (pass ≥ 70)</option>
+      </select>
+    </div>
+    <p><b>Switching tabs or apps, minimizing, refreshing or leaving this page ends the test with 0/100.</b> Silence notifications first.</p>
+    <button class="btn btn-accent" id="go">Begin test</button> <button class="btn btn-ghost" id="back">Cancel</button>`);
+  document.getElementById('back').onclick = home;
+  document.getElementById('go').onclick = async e => {
+    e.target.disabled = true;
+    const level = document.getElementById('diffLevel').value;
+    try { begin(await call('start', {skill: s.name, level})); }
+    catch (err) { view.innerHTML = card(esc(err.message)); }
+  };
+}
+
+function begin(d) {
+  test = d.attempt; sidebar.style.display = 'none';
+  const end = Date.now() + d.seconds * 1000;
+  view.innerHTML = d.questions.map((q, i) => card(`<p style="white-space:pre-wrap"><b>${i + 1}.</b> ${esc(q.text)}</p>` +
+    q.options.map((o, j) => `<label style="display:block;margin:8px 0"><input type="radio" name="q${i}" value="${j}" style="width:auto"> ${esc(o)}</label>`).join(''))).join('') +
+    '<button class="btn btn-accent" id="send">Submit test</button>';
+  document.getElementById('send').onclick = submit;
+  const tick = () => {
+    const s = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+    clock.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+    if (!s) submit();
+  };
+  tick();
+  timers = [setInterval(tick, 500), setInterval(() => call('beat', {attempt: test}).then(a => { if (a.status !== 'In progress') done(a); }).catch(() => {}), 5000)];
+  if (document.hidden || !document.hasFocus()) leave('Window was not in focus at the start');
+}
+
+function done(a) {
+  test = null; timers.forEach(clearInterval); clock.textContent = ''; sidebar.style.display = '';
+  if (a.verified_skills) applyVerifiedToProfile(a.verified_skills);
+  view.innerHTML = card(`<h2>${a.status === 'Disqualified' ? 'Test terminated' : 'Test submitted'}</h2>${result(a)}
+    <p style="color:var(--muted);font-size:13px">Your profile Level and Proficiency update automatically from verified (passed) assessments. Open <a href="profile.html">My Profile</a> to confirm.</p>
+    <button class="btn btn-accent" id="back">Back to assessments</button>`);
+  document.getElementById('back').onclick = home;
+  scrollTo(0, 0);
+}
+
+async function submit() {
+  if (!test) return;
+  const attempt = test, answers = {};
+  view.querySelectorAll('input:checked').forEach(x => answers[x.name.slice(1)] = Number(x.value));
+  test = null;
+  try { done(await call('submit', {attempt, answers})); }
+  catch (e) { test = attempt; alertLine('Could not submit: ' + e.message); }
+}
+function alertLine(t) { view.insertAdjacentHTML('afterbegin', card(esc(t))); scrollTo(0, 0); }
+
+function leave(reason) {
+  if (!test) return;
+  const body = {token, attempt: test, reason};
+  test = null; timers.forEach(clearInterval);
+  navigator.sendBeacon('/api/disqualify', JSON.stringify(body));
+  done({skill:'This assessment', level:'ended', status:'Disqualified', score:0, correct:0, total:20, reason, completed:Date.now() / 1000});
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) leave('Switched tab or minimized the browser'); });
+addEventListener('blur', () => leave('Switched to another window or application'));
+addEventListener('pagehide', () => leave('Left, refreshed or closed the test page'));
+home();
+</script>
+</body>
+</html>

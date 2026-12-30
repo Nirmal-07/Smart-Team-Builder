@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invitations | SkillSync</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/app.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand"><div class="logo"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></div><span>Skill<em>Sync</em></span></div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">Overview</div>
+        <a class="nav-link" href="dashboard.html">Dashboard</a>
+        <a class="nav-link" href="profile.html">My Profile</a>
+        <a class="nav-link" href="assessments.html">Assessments</a>
+        <div class="nav-section">Opportunities</div>
+        <a class="nav-link" href="opportunities.html">Projects</a>
+        <a class="nav-link active" href="invitations.html">Invitations</a>
+        <a class="nav-link" href="teams.html">My Teams</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-chip"><div class="avatar" id="userAvatar">ST</div><div class="meta"><div class="name" id="userName">—</div><div class="role">Student</div></div></div>
+        <button class="btn btn-ghost btn-sm" style="width:100%;margin-top:8px" onclick="logout()">Sign out</button>
+      </div>
+    </aside>
+    <div class="main">
+      <header class="topbar">
+        <div style="display:flex;align-items:center;gap:12px">
+          <button class="menu-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+          <h1>Team Invitations</h1>
+        </div>
+      </header>
+      <div class="content">
+        <div class="card"><div id="list"></div></div>
+      </div>
+    </div>
+  </div>
+  <script src="../js/data.js"></script>
+  <script>
+    const session = requireAuth('member');
+    if (!session) throw new Error('auth');
+    document.getElementById('userName').textContent = session.name;
+    document.getElementById('userAvatar').textContent = (session.name||'?').split(' ').map(n=>n[0]).join('').slice(0,2).toUpperCase();
+    function logout(){ setSession(null); location.href='../login/index.html'; }
+
+    const inv = getInvitationsForMember(session.id).slice().reverse();
+    const el = document.getElementById('list');
+    if (!inv.length) {
+      el.innerHTML = '<div class="empty-state"><h3>No invitations</h3><p>When a team leader shortlists you, invitations appear here.</p></div>';
+    } else {
+      el.innerHTML = `<table><thead><tr><th>Project</th><th>Role</th><th>Match</th><th>Status</th><th>Received</th><th></th></tr></thead><tbody>` +
+        inv.map(i => {
+          const p = getProjectById(i.projectId);
+          const leader = getUserById(i.leaderId);
+          const badge = i.status === 'accepted' ? 'badge-success' : i.status === 'rejected' ? 'badge-danger' : 'badge-warning';
+          const actions = i.status === 'pending'
+            ? `<button class="btn btn-accent btn-sm" onclick="respond('${i.id}','accepted')">Accept</button>
+               <button class="btn btn-ghost btn-sm" onclick="respond('${i.id}','rejected')">Decline</button>`
+            : '—';
+          return `<tr>
+            <td><strong>${esc(p?.name||'—')}</strong><br/><span style="font-size:12px;color:var(--muted)">Led by ${esc(leader?.name||'—')}</span>
+            <br/><span style="font-size:12px;color:var(--muted)">${esc((p?.description||'').slice(0,80))}</span></td>
+            <td>${esc(i.role)}</td>
+            <td>${i.matchScore||0}%</td>
+            <td><span class="badge ${badge}">${esc(i.status)}</span></td>
+            <td>${new Date(i.createdAt).toLocaleDateString()}</td>
+            <td>${actions}</td>
+          </tr>`;
+        }).join('') + '</tbody></table>';
+    }
+    function respond(id, status) {
+      respondInvitation(id, status);
+      location.reload();
+    }
+    function esc(s){ const d=document.createElement('div'); d.textContent=s||''; return d.innerHTML; }
+  </script>
+</body>
+</html>

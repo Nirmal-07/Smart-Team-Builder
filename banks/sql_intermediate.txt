@@ -1,0 +1,20 @@
+What is a foreign key?|a constraint referencing a key in another or the same table|all rows from the left table|a subquery that references the outer query|the first non-NULL expression
+What does LEFT JOIN preserve?|all rows from the left table|a named temporary query result using WITH|combines results and removes duplicates|duplicate rows
+What is a correlated subquery?|a subquery that references the outer query|speeding up data retrieval in suitable queries|a sequential number within a window partition|divides rows into calculation groups
+What does COALESCE return?|the first non-NULL expression|redundancy and update anomalies|deletes referencing rows when the parent row is deleted|NULL
+What is a common table expression?|a named temporary query result using WITH|a logical unit of database work|makes transaction changes permanent|undoes uncommitted transaction changes
+What does UNION do by default?|combines results and removes duplicates|a key made from multiple columns|the database query execution plan|whether a subquery returns at least one row
+What does UNION ALL preserve?|duplicate rows|a stored query presented like a virtual table|a constraint referencing a key in another or the same table|all rows from the left table
+What is an index used for?|speeding up data retrieval in suitable queries|a subquery that references the outer query|the first non-NULL expression|a named temporary query result using WITH
+What does ROW_NUMBER() assign?|a sequential number within a window partition|combines results and removes duplicates|duplicate rows|speeding up data retrieval in suitable queries
+What does PARTITION BY do in a window function?|divides rows into calculation groups|a sequential number within a window partition|redundancy and update anomalies|deletes referencing rows when the parent row is deleted
+What is normalization intended to reduce?|redundancy and update anomalies|NULL|a logical unit of database work|makes transaction changes permanent
+What does ON DELETE CASCADE do?|deletes referencing rows when the parent row is deleted|undoes uncommitted transaction changes|a key made from multiple columns|the database query execution plan
+What does NULLIF(a,b) return when equal?|NULL|whether a subquery returns at least one row|a stored query presented like a virtual table|a constraint referencing a key in another or the same table
+What is a transaction?|a logical unit of database work|all rows from the left table|a subquery that references the outer query|the first non-NULL expression
+What does COMMIT do?|makes transaction changes permanent|a named temporary query result using WITH|combines results and removes duplicates|duplicate rows
+What does ROLLBACK do?|undoes uncommitted transaction changes|speeding up data retrieval in suitable queries|a sequential number within a window partition|divides rows into calculation groups
+What is a composite key?|a key made from multiple columns|redundancy and update anomalies|deletes referencing rows when the parent row is deleted|NULL
+What does EXPLAIN show?|the database query execution plan|a logical unit of database work|makes transaction changes permanent|undoes uncommitted transaction changes
+What does EXISTS test?|whether a subquery returns at least one row|a key made from multiple columns|the database query execution plan|a stored query presented like a virtual table
+What is a view?|a stored query presented like a virtual table|a constraint referencing a key in another or the same table|all rows from the left table|a subquery that references the outer query

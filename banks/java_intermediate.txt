@@ -1,0 +1,20 @@
+What is method overloading?|same method name with different parameter lists|subclass implementation replacing an inherited method|List|key-value mappings
+What is method overriding?|subclass implementation replacing an inherited method|compile-time type safety|final|a class that cannot be instantiated directly
+Which interface does ArrayList implement?|List|automatic resource closing|an exception checked at compile time|map
+What does HashMap store?|key-value mappings|filter|a possibly absent value|initialize a new object
+What does a generic type parameter provide?|compile-time type safety|logical equality|equal objects have equal hash codes|LinkedHashMap
+Which keyword prevents a method from being overridden?|final|a custom ordering|hiding internal state behind methods|super
+What is an abstract class?|a class that cannot be instantiated directly|mutual exclusion around a critical section|same method name with different parameter lists|subclass implementation replacing an inherited method
+What does try-with-resources ensure?|automatic resource closing|List|key-value mappings|compile-time type safety
+What is a checked exception?|an exception checked at compile time|final|a class that cannot be instantiated directly|automatic resource closing
+Which stream operation transforms each element?|map|an exception checked at compile time|filter|a possibly absent value
+Which operation filters stream elements?|filter|initialize a new object|logical equality|equal objects have equal hash codes
+What does Optional represent?|a possibly absent value|LinkedHashMap|a custom ordering|hiding internal state behind methods
+What is the purpose of a constructor?|initialize a new object|super|mutual exclusion around a critical section|same method name with different parameter lists
+What does equals() compare when properly overridden?|logical equality|subclass implementation replacing an inherited method|List|key-value mappings
+What must match when overriding hashCode?|equal objects have equal hash codes|compile-time type safety|final|a class that cannot be instantiated directly
+Which collection preserves insertion order for keys?|LinkedHashMap|automatic resource closing|an exception checked at compile time|map
+What does Comparator define?|a custom ordering|filter|a possibly absent value|initialize a new object
+What is encapsulation?|hiding internal state behind methods|logical equality|equal objects have equal hash codes|LinkedHashMap
+Which keyword refers to a superclass member?|super|a custom ordering|hiding internal state behind methods|mutual exclusion around a critical section
+What does synchronized provide?|mutual exclusion around a critical section|same method name with different parameter lists|subclass implementation replacing an inherited method|List

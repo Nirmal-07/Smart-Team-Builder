@@ -1,0 +1,20 @@
+What is the Java Memory Model concerned with?|visibility and ordering of shared-memory actions|visibility and ordering constraints for a variable|a guarantee of visibility and ordering between actions|composable asynchronous computations
+What does volatile guarantee?|visibility and ordering constraints for a variable|removal of most generic type information at runtime|an interface with one abstract method|divide-and-conquer parallel tasks
+What is a happens-before relationship?|a guarantee of visibility and ordering between actions|threads waiting indefinitely on each other's locks|load classes into the JVM|unreachable heap objects
+What does CompletableFuture support?|composable asynchronous computations|transparent data carriers|which classes may extend or implement a type|a type argument that is T or a subtype
+What is type erasure?|removal of most generic type information at runtime|compiles hot bytecode to native code|an object whose state cannot change after construction|per-thread values
+What is a functional interface?|an interface with one abstract method|result depends on unpredictable timing of operations|task execution and thread lifecycle|supplying dependencies from outside a component
+What does the ForkJoinPool optimize for?|divide-and-conquer parallel tasks|encapsulate packages and declare dependencies|visibility and ordering of shared-memory actions|visibility and ordering constraints for a variable
+What is deadlock?|threads waiting indefinitely on each other's locks|a guarantee of visibility and ordering between actions|composable asynchronous computations|removal of most generic type information at runtime
+What is the purpose of a class loader?|load classes into the JVM|an interface with one abstract method|divide-and-conquer parallel tasks|threads waiting indefinitely on each other's locks
+What does garbage collection reclaim?|unreachable heap objects|load classes into the JVM|transparent data carriers|which classes may extend or implement a type
+What is a record designed to model?|transparent data carriers|a type argument that is T or a subtype|compiles hot bytecode to native code|an object whose state cannot change after construction
+What does sealed restrict?|which classes may extend or implement a type|per-thread values|result depends on unpredictable timing of operations|task execution and thread lifecycle
+What is a bounded wildcard such as ? extends T?|a type argument that is T or a subtype|supplying dependencies from outside a component|encapsulate packages and declare dependencies|visibility and ordering of shared-memory actions
+What does the JIT compiler do?|compiles hot bytecode to native code|visibility and ordering constraints for a variable|a guarantee of visibility and ordering between actions|composable asynchronous computations
+What is an immutable object?|an object whose state cannot change after construction|removal of most generic type information at runtime|an interface with one abstract method|divide-and-conquer parallel tasks
+What does ThreadLocal provide?|per-thread values|threads waiting indefinitely on each other's locks|load classes into the JVM|unreachable heap objects
+What is a race condition?|result depends on unpredictable timing of operations|transparent data carriers|which classes may extend or implement a type|a type argument that is T or a subtype
+What does the ExecutorService manage?|task execution and thread lifecycle|compiles hot bytecode to native code|an object whose state cannot change after construction|per-thread values
+What is dependency injection?|supplying dependencies from outside a component|result depends on unpredictable timing of operations|task execution and thread lifecycle|encapsulate packages and declare dependencies
+What is the purpose of a Java module?|encapsulate packages and declare dependencies|visibility and ordering of shared-memory actions|visibility and ordering constraints for a variable|a guarantee of visibility and ordering between actions

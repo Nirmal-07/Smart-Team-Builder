@@ -1,0 +1,20 @@
+What does UX stand for?|user experience|user interface|a low-detail layout sketch|a model used to test interactions or concepts
+What does UI stand for?|user interface|arranging elements to show relative importance|distinguishing elements and improving readability|empty space between or around elements
+What is a wireframe?|a low-detail layout sketch|a research-based representation of a user group|a prompt encouraging a specific next step|how effectively and easily people can use a product
+What is a prototype?|a model used to test interactions or concepts|designing so people with varied abilities can use a product|steps a person takes to achieve a goal|reusable design rules and components
+What is visual hierarchy?|arranging elements to show relative importance|the design and arrangement of text|representing an action or concept visually|helping users move between sections
+What does contrast help with?|distinguishing elements and improving readability|a response that communicates system status or action outcome|observing people using a product to identify issues|using similar patterns for similar actions
+What is whitespace?|empty space between or around elements|layouts adapting to different screen sizes|user experience|user interface
+What is a user persona?|a research-based representation of a user group|a low-detail layout sketch|a model used to test interactions or concepts|arranging elements to show relative importance
+What is a call to action?|a prompt encouraging a specific next step|distinguishing elements and improving readability|empty space between or around elements|a research-based representation of a user group
+What is usability?|how effectively and easily people can use a product|a prompt encouraging a specific next step|designing so people with varied abilities can use a product|steps a person takes to achieve a goal
+What is accessibility?|designing so people with varied abilities can use a product|reusable design rules and components|the design and arrangement of text|representing an action or concept visually
+What is a user journey?|steps a person takes to achieve a goal|helping users move between sections|a response that communicates system status or action outcome|observing people using a product to identify issues
+What is a design system?|reusable design rules and components|using similar patterns for similar actions|layouts adapting to different screen sizes|user experience
+What is typography?|the design and arrangement of text|user interface|a low-detail layout sketch|a model used to test interactions or concepts
+What is an icon commonly used for?|representing an action or concept visually|arranging elements to show relative importance|distinguishing elements and improving readability|empty space between or around elements
+What is a navigation menu for?|helping users move between sections|a research-based representation of a user group|a prompt encouraging a specific next step|how effectively and easily people can use a product
+What is feedback in an interface?|a response that communicates system status or action outcome|designing so people with varied abilities can use a product|steps a person takes to achieve a goal|reusable design rules and components
+What is a usability test?|observing people using a product to identify issues|the design and arrangement of text|representing an action or concept visually|helping users move between sections
+What is consistency in interface design?|using similar patterns for similar actions|a response that communicates system status or action outcome|observing people using a product to identify issues|layouts adapting to different screen sizes
+What is responsive design?|layouts adapting to different screen sizes|user experience|user interface|a low-detail layout sketch

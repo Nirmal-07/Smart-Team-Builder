@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile | SkillSync</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/app.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand"><div class="logo"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></div><span>Skill<em>Sync</em></span></div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">Overview</div>
+        <a class="nav-link" href="dashboard.html">Dashboard</a>
+        <a class="nav-link" href="projects.html">My Projects</a>
+        <div class="nav-section">Team Formation</div>
+        <a class="nav-link" href="team-builder.html">AI Team Builder</a>
+        <a class="nav-link" href="shortlist.html">Shortlisted</a>
+        <a class="nav-link" href="teams.html">My Teams</a>
+        <div class="nav-section">Account</div>
+        <a class="nav-link active" href="profile.html">Profile & Settings</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-chip"><div class="avatar" id="userAvatar">TL</div><div class="meta"><div class="name" id="userName">—</div><div class="role">Team Leader</div></div></div>
+        <button class="btn btn-ghost btn-sm" style="width:100%;margin-top:8px" onclick="logout()">Sign out</button>
+      </div>
+    </aside>
+    <div class="main">
+      <header class="topbar">
+        <div style="display:flex;align-items:center;gap:12px">
+          <button class="menu-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+          <h1>Profile & Settings</h1>
+        </div>
+      </header>
+      <div class="content">
+        <div class="card" style="max-width:560px">
+          <form id="form">
+            <div class="field"><label>Full name</label><input id="name" required /></div>
+            <div class="field"><label>Email</label><input id="email" type="email" required /></div>
+            <div class="field"><label>College / Organization</label><input id="college" /></div>
+            <div class="field"><label>Department</label><input id="department" /></div>
+            <hr style="border:0;border-top:1px solid var(--border);margin:22px 0" />
+            <h2 style="font-size:18px;margin:0 0 6px">Team Lead Qualifications</h2>
+            <p class="muted" style="margin:0 0 16px">Add your project experience, knowledge areas and technical skills.</p>
+            <div class="field"><label>Completed projects (minimum 1)</label><input id="completedProjects" type="number" min="1" step="1" required /></div>
+            <div class="field"><label>Knowledge / Expertise</label><textarea id="knowledge" rows="4" required placeholder="Describe your technical knowledge, domain expertise and leadership experience"></textarea></div>
+            <div class="field"><label>Skills (comma-separated)</label><textarea id="leaderSkills" rows="3" required placeholder="Project Management, Python, React, Communication"></textarea></div>
+            <div id="qualificationStatus" class="muted" style="font-size:13px;margin:0 0 16px"></div>
+            <button type="submit" class="btn btn-accent">Save changes</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../js/data.js"></script>
+  <script>
+    const session = requireAuth('leader');
+    if (!session) throw new Error('auth');
+    document.getElementById('userName').textContent = session.name;
+    document.getElementById('userAvatar').textContent = session.name.split(' ').map(n => n[0]).join('').slice(0,2).toUpperCase();
+    function logout(){ setSession(null); location.href='../login/index.html'; }
+
+    document.getElementById('name').value = session.name || '';
+    document.getElementById('email').value = session.email || '';
+    document.getElementById('college').value = session.college || '';
+    document.getElementById('department').value = session.department || '';
+    document.getElementById('completedProjects').value = Number(session.completedProjects || 0);
+    document.getElementById('knowledge').value = session.knowledge || '';
+    document.getElementById('leaderSkills').value = Array.isArray(session.leaderSkills) ? session.leaderSkills.join(', ') : (session.leaderSkills || '');
+    function refreshQualificationStatus() {
+      const count = Number(document.getElementById('completedProjects').value || 0);
+      const knowledge = document.getElementById('knowledge').value.trim();
+      const skills = document.getElementById('leaderSkills').value.split(',').map(s => s.trim()).filter(Boolean);
+      const qualified = count >= 1 && knowledge.length > 0 && skills.length > 0;
+      const status = document.getElementById('qualificationStatus');
+      status.textContent = qualified ? '✓ Qualification details complete' : 'Qualification requires at least 1 completed project, knowledge details and 1 or more skills.';
+      status.style.color = qualified ? 'var(--success, #16a34a)' : 'var(--muted, #64748b)';
+    }
+    ['completedProjects','knowledge','leaderSkills'].forEach(id => document.getElementById(id).addEventListener('input', refreshQualificationStatus));
+    refreshQualificationStatus();
+
+    document.getElementById('form').addEventListener('submit', e => {
+      e.preventDefault();
+      updateUser(session.id, {
+        name: document.getElementById('name').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        college: document.getElementById('college').value.trim(),
+        department: document.getElementById('department').value.trim(),
+        completedProjects: Number(document.getElementById('completedProjects').value),
+        knowledge: document.getElementById('knowledge').value.trim(),
+        leaderSkills: document.getElementById('leaderSkills').value.split(',').map(s => s.trim()).filter(Boolean)
+      });
+      refreshQualificationStatus();
+      const t = document.createElement('div'); t.className='toast'; t.textContent='Profile saved.'; document.body.appendChild(t); setTimeout(()=>t.remove(),2500);
+      document.getElementById('userName').textContent = document.getElementById('name').value.trim();
+    });
+  </script>
+</body>
+</html>

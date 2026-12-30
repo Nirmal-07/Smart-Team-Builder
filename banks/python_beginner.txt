@@ -1,0 +1,20 @@
+Which keyword defines a function in Python?|def|list|5|#
+Which type stores an ordered, changeable collection?|list|3|bool|append()
+What does len('hello') return?|5|str|dict|8
+Which symbol starts a single-line comment?|#|if|for|0, 1, 2
+What is the result of 7 // 2?|3|None|==|float
+Which type represents True or False?|bool|()|lower()|a
+Which method adds one item to a list?|append()|return|def|list
+What does input() return by default?|str|5|#|3
+Which collection stores key-value pairs?|dict|bool|append()|str
+What is the result of 2 ** 3?|8|dict|if|for
+Which keyword starts a conditional branch?|if|0, 1, 2|None|==
+Which loop iterates over a sequence?|for|float|()|lower()
+What does range(3) produce?|0, 1, 2|a|return|def
+Which value is the null-like value in Python?|None|list|5|#
+Which operator checks equality?|==|3|bool|append()
+What is the type of 3.0?|float|str|dict|8
+Which brackets create a tuple literal?|()|if|for|0, 1, 2
+Which method converts text to lowercase?|lower()|None|==|float
+What does 'abc'[0] return?|a|()|lower()|return
+Which keyword sends a value back from a function?|return|def|list|5

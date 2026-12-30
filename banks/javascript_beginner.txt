@@ -1,0 +1,20 @@
+Which keyword declares a block-scoped variable that can be reassigned?|let|null|===|push()
+Which value means intentional absence of a value?|null|JSON.parse()|function|string
+Which operator checks strict equality?|===|click|querySelector()|[]
+Which method adds an item to the end of an array?|push()|const|&&|toString()
+Which method converts JSON text to an object?|JSON.parse()|map()|try...catch|length
+Which keyword declares a function?|function|console.log()|backtick|pop()
+What does typeof 'hello' return?|string|return|let|null
+Which event runs after a button click?|click|===|push()|JSON.parse()
+Which method selects the first CSS match?|querySelector()|function|string|click
+Which syntax creates an array?|[]|querySelector()|const|&&
+Which keyword declares a constant binding?|const|toString()|map()|try...catch
+Which operator means logical AND?|&&|length|console.log()|backtick
+Which method converts a number to a string?|toString()|pop()|return|let
+Which array method creates a new mapped array?|map()|null|===|push()
+Which statement handles errors?|try...catch|JSON.parse()|function|string
+Which property gives the number of array items?|length|click|querySelector()|[]
+Which browser API writes to the console?|console.log()|const|&&|toString()
+Which syntax starts a template literal?|backtick|map()|try...catch|length
+Which method removes the last array item?|pop()|console.log()|backtick|return
+Which keyword returns a value from a function?|return|let|null|===

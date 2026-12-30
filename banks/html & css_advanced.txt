@@ -1,0 +1,20 @@
+What is a stacking context?|an independent layer-ordering context|layout containment within an element|reusable runtime-resolved style values|cascade layer ordering
+What does contain: layout provide?|layout containment within an element|a nested grid inheriting parent track sizing|skipping off-screen rendering work when possible|the name exposed to assistive technology
+What is the purpose of CSS custom properties?|reusable runtime-resolved style values|removes a subtree from interaction and focus navigation|the size or features of a query container|a user motion-reduction preference
+What does @layer control?|cascade layer ordering|sizing based on content contributions|a new stacking context|keeping keyboard focus within a modal region
+What is subgrid?|a nested grid inheriting parent track sizing|writing direction and mode|styles needed for initial visible rendering|unexpected movement of visible page content
+What does content-visibility: auto enable?|skipping off-screen rendering work when possible|interaction with background content behind a modal|core functionality works before advanced features are added|shows fallback text while the web font loads
+What is the accessible name of a control?|the name exposed to assistive technology|custom rendering in the paint phase|an independent layer-ordering context|layout containment within an element
+What does inert do?|removes a subtree from interaction and focus navigation|reusable runtime-resolved style values|cascade layer ordering|a nested grid inheriting parent track sizing
+What is a container query based on?|the size or features of a query container|skipping off-screen rendering work when possible|the name exposed to assistive technology|removes a subtree from interaction and focus navigation
+What does prefers-reduced-motion detect?|a user motion-reduction preference|the size or features of a query container|sizing based on content contributions|a new stacking context
+What is intrinsic sizing?|sizing based on content contributions|keeping keyboard focus within a modal region|writing direction and mode|styles needed for initial visible rendering
+What does isolation: isolate create?|a new stacking context|unexpected movement of visible page content|interaction with background content behind a modal|core functionality works before advanced features are added
+What is the purpose of a focus trap?|keeping keyboard focus within a modal region|shows fallback text while the web font loads|custom rendering in the paint phase|an independent layer-ordering context
+What does logical property margin-inline-start adapt to?|writing direction and mode|layout containment within an element|reusable runtime-resolved style values|cascade layer ordering
+What is critical CSS?|styles needed for initial visible rendering|a nested grid inheriting parent track sizing|skipping off-screen rendering work when possible|the name exposed to assistive technology
+What is a layout shift?|unexpected movement of visible page content|removes a subtree from interaction and focus navigation|the size or features of a query container|a user motion-reduction preference
+What does the inert attribute help prevent?|interaction with background content behind a modal|sizing based on content contributions|a new stacking context|keeping keyboard focus within a modal region
+What is progressive enhancement?|core functionality works before advanced features are added|writing direction and mode|styles needed for initial visible rendering|unexpected movement of visible page content
+What does font-display: swap do?|shows fallback text while the web font loads|interaction with background content behind a modal|core functionality works before advanced features are added|custom rendering in the paint phase
+What is a CSS paint worklet used for?|custom rendering in the paint phase|an independent layer-ordering context|layout containment within an element|reusable runtime-resolved style values

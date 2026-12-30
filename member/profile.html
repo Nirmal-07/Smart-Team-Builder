@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Profile | SkillSync</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/app.css" />
+  <style>
+    .ro-field {
+      background: var(--surface-2, #1a1f2e);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: var(--text);
+      font-size: 14px;
+      min-height: 40px;
+      display: flex;
+      align-items: center;
+    }
+    .ro-field.muted { color: var(--muted); }
+    .ro-badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .ro-badge.beginner { background: #1e3a5f; color: #7dd3fc; }
+    .ro-badge.intermediate { background: #1e3a2f; color: #86efac; }
+    .ro-badge.advanced { background: #3b1f5e; color: #d8b4fe; }
+    .ro-badge.none { background: #2a2a2a; color: #9ca3af; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand"><div class="logo"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></div><span>Skill<em>Sync</em></span></div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">Overview</div>
+        <a class="nav-link" href="dashboard.html">Dashboard</a>
+        <a class="nav-link active" href="profile.html">My Profile</a>
+        <a class="nav-link" href="assessments.html">Assessments</a>
+        <div class="nav-section">Opportunities</div>
+        <a class="nav-link" href="opportunities.html">Projects</a>
+        <a class="nav-link" href="invitations.html">Invitations</a>
+        <a class="nav-link" href="teams.html">My Teams</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-chip"><div class="avatar" id="userAvatar">ST</div><div class="meta"><div class="name" id="userName">—</div><div class="role">Student</div></div></div>
+        <button class="btn btn-ghost btn-sm" style="width:100%;margin-top:8px" onclick="logout()">Sign out</button>
+      </div>
+    </aside>
+    <div class="main">
+      <header class="topbar">
+        <div style="display:flex;align-items:center;gap:12px">
+          <button class="menu-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+          <h1>My Profile</h1>
+        </div>
+      </header>
+      <div class="content">
+        <div class="card">
+          <div class="card-header"><h2>Personal & academic</h2></div>
+          <form id="basicForm" class="form-grid">
+            <div class="field"><label>Full name</label><input id="name" required /></div>
+            <div class="field"><label>Email</label><input id="email" type="email" required /></div>
+            <div class="field"><label>College</label><input id="college" /></div>
+            <div class="field"><label>Department</label><input id="department" /></div>
+            <div class="field"><label>Year of study</label><input id="year" type="number" min="1" max="6" /></div>
+            <div class="field"><label>Experience level</label>
+              <select id="exp"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select>
+            </div>
+            <div class="field"><label>GitHub URL</label><input id="github" placeholder="https://github.com/…" /></div>
+            <div class="field"><label>LinkedIn URL</label><input id="linkedin" placeholder="https://linkedin.com/in/…" /></div>
+            <div class="field full"><label><input type="checkbox" id="available" style="width:auto;margin-right:8px" /> Available for new teams</label></div>
+            <div class="full"><button type="submit" class="btn btn-accent">Save profile</button></div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h2>Skills</h2><button type="button" class="btn btn-ghost btn-sm" onclick="addSkillRow()">+ Add skill</button></div>
+          <p style="color:var(--muted);font-size:13px;margin:0 0 12px">Level and Proficiency are set automatically from completed assessments. You can only edit the skill name and category.</p>
+          <div id="skillsList"></div>
+          <button type="button" class="btn btn-primary" style="margin-top:12px" onclick="saveSkills()">Save skills</button>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h2>Project experience</h2><button type="button" class="btn btn-ghost btn-sm" onclick="addProjectRow()">+ Add project</button></div>
+          <div id="projectsList"></div>
+          <button type="button" class="btn btn-primary" style="margin-top:12px" onclick="saveProjects()">Save projects</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../js/data.js"></script>
+  <script>
+    const session = requireAuth('member');
+    if (!session) throw new Error('auth');
+    let me = getUserById(session.id) || session;
+    let verifiedMap = {}; // canonical skill -> {level, score}
+
+    document.getElementById('userName').textContent = me.name;
+    document.getElementById('userAvatar').textContent = (me.name||'?').split(' ').map(n=>n[0]).join('').slice(0,2).toUpperCase();
+    function logout(){ setSession(null); location.href='../login/index.html'; }
+
+    // Basic
+    document.getElementById('name').value = me.name || '';
+    document.getElementById('email').value = me.email || '';
+    document.getElementById('college').value = me.college || '';
+    document.getElementById('department').value = me.department || '';
+    document.getElementById('year').value = me.year || 1;
+    document.getElementById('exp').value = me.experienceLevel || 'Beginner';
+    document.getElementById('github').value = me.github || '';
+    document.getElementById('linkedin').value = me.linkedin || '';
+    document.getElementById('available').checked = me.availability !== false;
+
+    document.getElementById('basicForm').addEventListener('submit', e => {
+      e.preventDefault();
+      me = updateUser(me.id, {
+        name: document.getElementById('name').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        college: document.getElementById('college').value.trim(),
+        department: document.getElementById('department').value.trim(),
+        year: parseInt(document.getElementById('year').value, 10) || 1,
+        experienceLevel: document.getElementById('exp').value,
+        github: document.getElementById('github').value.trim(),
+        linkedin: document.getElementById('linkedin').value.trim(),
+        availability: document.getElementById('available').checked
+      });
+      toast('Profile saved.');
+      document.getElementById('userName').textContent = me.name;
+    });
+
+    function skillKey(s) {
+      return String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    }
+    function lookupVerified(name) {
+      const key = skillKey(name);
+      // verifiedMap keys are canonical names (python, java, html & css, …)
+      for (const [k, v] of Object.entries(verifiedMap)) {
+        if (skillKey(k) === key) return v;
+      }
+      return null;
+    }
+    function profBadge(p) {
+      if (!p || p === 'Not Assessed') return '<span class="ro-badge none">Not Assessed</span>';
+      const cls = p.toLowerCase();
+      return `<span class="ro-badge ${cls}">${esc(p)}</span>`;
+    }
+
+    // Skills — level & proficiency are read-only, driven by assessments
+    function renderSkills() {
+      const list = document.getElementById('skillsList');
+      const skills = me.skills || [];
+      list.innerHTML = skills.map((s, i) => {
+        const v = lookupVerified(s.name);
+        const level = v ? v.score : 0;
+        const prof = v ? v.level : 'Not Assessed';
+        const levelText = v ? `${level}/100` : '0 / Not Assessed';
+        return `
+        <div class="role-row" style="grid-template-columns:1.5fr 1fr 1fr 1fr auto">
+          <div class="field" style="margin:0"><label>Skill</label><input class="sk-name" value="${esc(s.name)}" /></div>
+          <div class="field" style="margin:0"><label>Level 0–100</label><div class="ro-field ${v ? '' : 'muted'}">${levelText}</div></div>
+          <div class="field" style="margin:0"><label>Proficiency</label><div class="ro-field">${profBadge(prof)}</div></div>
+          <div class="field" style="margin:0"><label>Category</label><input class="sk-cat" value="${esc(s.category||'')}" placeholder="Frontend" /></div>
+          <button type="button" class="btn btn-danger btn-sm" onclick="removeSkill(${i})">✕</button>
+        </div>
+      `;
+      }).join('') || '<p style="color:var(--muted);font-size:13px">No skills yet. Add a skill, then take an assessment to earn a verified level.</p>';
+    }
+    function addSkillRow() {
+      me.skills = me.skills || [];
+      me.skills.push({ name: '', level: 0, proficiency: 'Not Assessed', category: '' });
+      renderSkills();
+    }
+    function removeSkill(i) {
+      me.skills.splice(i, 1);
+      renderSkills();
+    }
+    function saveSkills() {
+      const rows = document.querySelectorAll('#skillsList .role-row');
+      const skills = [];
+      rows.forEach(r => {
+        const name = r.querySelector('.sk-name').value.trim();
+        if (!name) return;
+        const v = lookupVerified(name);
+        skills.push({
+          name,
+          level: v ? v.score : 0,
+          proficiency: v ? v.level : 'Not Assessed',
+          category: r.querySelector('.sk-cat').value.trim()
+        });
+      });
+      me = updateUser(me.id, { skills });
+      toast('Skills saved. Level & proficiency come from assessments.');
+      renderSkills();
+    }
+    renderSkills();
+
+    // Projects
+    function renderProjects() {
+      const list = document.getElementById('projectsList');
+      const projects = me.projects || [];
+      list.innerHTML = projects.map((p, i) => `
+        <div style="border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:10px">
+          <div class="form-grid">
+            <div class="field"><label>Title</label><input class="pj-title" value="${esc(p.title||'')}" /></div>
+            <div class="field"><label>Tech (comma-separated)</label><input class="pj-tech" value="${esc((p.tech||[]).join(', '))}" /></div>
+            <div class="field full"><label>Description</label><textarea class="pj-desc">${esc(p.desc||'')}</textarea></div>
+          </div>
+          <button type="button" class="btn btn-danger btn-sm" onclick="removeProject(${i})">Remove</button>
+        </div>
+      `).join('') || '<p style="color:var(--muted);font-size:13px">No projects yet.</p>';
+    }
+    function addProjectRow() {
+      me.projects = me.projects || [];
+      me.projects.push({ title: '', tech: [], desc: '' });
+      renderProjects();
+    }
+    function removeProject(i) {
+      me.projects.splice(i, 1);
+      renderProjects();
+    }
+    function saveProjects() {
+      const blocks = document.querySelectorAll('#projectsList > div');
+      const projects = [];
+      blocks.forEach(b => {
+        const title = b.querySelector('.pj-title')?.value.trim();
+        if (!title) return;
+        projects.push({
+          title,
+          tech: (b.querySelector('.pj-tech')?.value || '').split(',').map(s => s.trim()).filter(Boolean),
+          desc: b.querySelector('.pj-desc')?.value.trim() || ''
+        });
+      });
+      me = updateUser(me.id, { projects });
+      toast('Projects saved.');
+      renderProjects();
+    }
+    renderProjects();
+
+    function esc(s){ const d=document.createElement('div'); d.textContent=s||''; return d.innerHTML; }
+    function toast(msg){ const t=document.createElement('div'); t.className='toast'; t.textContent=msg; document.body.appendChild(t); setTimeout(()=>t.remove(),2500); }
+
+    // Load verified assessment results and refresh skill display
+    async function loadVerified() {
+      const token = localStorage.getItem('ss_token');
+      if (!token) return;
+      try {
+        const r = await fetch('/api/my-verified', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ token })
+        });
+        if (!r.ok) return;
+        const d = await r.json();
+        verifiedMap = d.verified || {};
+        // Merge into local skills so localStorage also holds verified values
+        if (me.skills && me.skills.length) {
+          me.skills = me.skills.map(s => {
+            const v = lookupVerified(s.name);
+            if (v) return { ...s, level: v.score, proficiency: v.level };
+            return { ...s, level: s.level || 0, proficiency: s.proficiency || 'Not Assessed' };
+          });
+          // Persist without re-triggering a full server overwrite loop beyond normal sync
+          const users = getUsers();
+          const idx = users.findIndex(u => u.id === me.id);
+          if (idx !== -1) {
+            users[idx] = { ...users[idx], skills: me.skills };
+            ssSet(SS_KEYS.users, users);
+          }
+        }
+        renderSkills();
+      } catch (e) {
+        console.warn('Could not load verified skills', e);
+      }
+    }
+    loadVerified();
+  </script>
+</body>
+</html>
