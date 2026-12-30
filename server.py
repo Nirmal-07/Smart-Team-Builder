@@ -282,5 +282,7 @@ class Handler(SimpleHTTPRequestHandler):
         self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data)
 
 if __name__ == '__main__':
-    init(); print('http://localhost:8000')
-    ThreadingHTTPServer(('', 8000), Handler).serve_forever()
+    init()
+    port = int(os.environ.get("PORT", 8000))
+    print(f"Starting SkillSync on port {port}")
+    ThreadingHTTPServer(("0.0.0.0", port), Handler).serve_forever()
